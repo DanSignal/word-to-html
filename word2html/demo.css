@@ -1,0 +1,67 @@
+charset "utf-8";
+*{box-sizing: border-box;font-family:  "微软雅黑", Helvetica, Arial, sans-serif;}
+html,body{ margin: 0; padding: 0; font-family: "微软雅黑"; font-size: 14px;width: 100%; background: #ffffff;height: 100%;box-sizing: border-box;}
+body{min-height: 100%;color: #222222;font-size: 14px;margin: 0!important;}
+ul,li{ margin: 0; padding: 0; list-style: none; outline:none;}
+h1,h2,h3,h4,h5,h6,p,em,small,big,dl,dt,dd,i{ margin: 0; padding: 0; font-weight: 300; outline:none;font-style: normal;}
+textarea,input,select{margin:0; padding:0; outline:none; resize: none;}
+img{ border: none; outline:none;}
+a{ text-decoration: none; outline:none;cursor: pointer;}
+button{border: none;padding: none;margin: none;}
+body:after{content:"";display:block;height:0;width:0;clear:both}
+.container{width:100%;}
+.container:after{content:"";display:block;height:0;width:0;clear:both}
+.clearFix{zoom:1}
+.clearFix:after{content:"";display:block;height:0;clear:both}
+.show{display:block!important;}
+.hide{display:none!important;}
+#app{height: 100%;width: 100%;}
+.bg{ padding: 0; margin: 0; width: 100%; min-height: 100%; }
+html, body, div, p, span, strong { 
+	margin: 0; 
+	padding: 0; 
+	line-height: 1.6em; 
+	}  
+body { 
+	margin: 0 15px;
+	font-size: 14px;
+} 
+.center { text-align: center; } 
+.title { line-height: 2.5em; } 
+.bold { font-weight: bold; } 
+.indent { text-indent: 2em; }  
+.contract{
+	padding: 20px 15px;
+	color: #222222;
+}
+.contract p{
+	line-height: 1.5em!important;
+	
+}
+.title{
+	text-align: center;
+	margin-top: 15px;
+	margin-bottom: 15px;
+}
+.contract .indent{
+	text-indent: 2rem;
+}
+ol{
+	padding-left: 0;
+	margin: 0;
+}
+.tab{
+	padding-left: 1rem;
+}
+.tb{
+text-align: center;
+border: 1px solid black;
+margin: 0 auto;
+font-family: "微软雅黑"; font-size: 14px;
+}
+tr,td,th{
+	border: 1px solid black;
+	height: 30px;
+	word-break: break-all;
+	}
+.weight{font-weight: bold}

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Word 转 HTML 预览</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #f0f2f5; height: 100vh; display: flex; flex-direction: column; }
+.header { background: #fff; padding: 16px 24px; border-bottom: 1px solid #e8e8e8; display: flex; align-items: center; justify-content: space-between; }
+.header h1 { font-size: 18px; font-weight: 600; color: #1a1a1a; }
+.header .actions { display: flex; gap: 8px; }
+.btn { padding: 8px 16px; border-radius: 6px; border: 1px solid #d9d9d9; background: #fff; cursor: pointer; font-size: 13px; transition: all 0.2s; }
+.btn:hover { border-color: #1677ff; color: #1677ff; }
+.btn-primary { background: #1677ff; border-color: #1677ff; color: #fff; }
+.btn-primary:hover { background: #4096ff; border-color: #4096ff; color: #fff; }
+.main { flex: 1; display: flex; overflow: hidden; }
+.upload-panel { width: 360px; background: #fff; border-right: 1px solid #e8e8e8; padding: 24px; display: flex; flex-direction: column; gap: 16px; flex-shrink: 0; }
+.upload-zone { border: 2px dashed #d9d9d9; border-radius: 8px; padding: 48px 24px; text-align: center; cursor: pointer; transition: all 0.2s; }
+.upload-zone:hover, .upload-zone.dragover { border-color: #1677ff; background: #f0f5ff; }
+.upload-zone .icon { font-size: 40px; margin-bottom: 12px; }
+.upload-zone p { color: #666; font-size: 14px; }
+.upload-zone .hint { color: #999; font-size: 12px; margin-top: 8px; }
+.warn-box { background: #fffbe6; border: 1px solid #ffe58f; border-radius: 6px; padding: 14px; font-size: 12px; color: #8c6d00; line-height: 1.8; }
+.warn-box .warn-title { font-weight: 600; font-size: 13px; color: #d48806; margin-bottom: 6px; display: flex; align-items: center; gap: 4px; }
+.warn-box ul { margin: 0; padding-left: 16px; }
+.warn-box li { margin-bottom: 2px; }
+#fileInput { display: none; }
+.file-info { background: #f6f8fa; border-radius: 6px; padding: 12px; font-size: 13px; word-break: break-all; display: none; }
+.file-info .name { font-weight: 600; color: #1a1a1a; }
+.file-info .status { color: #52c41a; margin-top: 4px; }
+.file-info .status.error { color: #ff4d4f; }
+.preview-panel { flex: 1; display: flex; flex-direction: column; background: #fff; }
+.preview-header { padding: 12px 24px; border-bottom: 1px solid #e8e8e8; font-size: 13px; color: #666; display: flex; align-items: center; gap: 8px; }
+.preview-header .dot { width: 6px; height: 6px; border-radius: 50%; background: #d9d9d9; }
+.preview-header .dot.active { background: #52c41a; }
+.preview-body { flex: 1; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.preview-body iframe { width: 100%; height: 100%; border: none; display: none; }
+.preview-body .empty { text-align: center; color: #999; }
+.preview-body .empty .icon { font-size: 48px; margin-bottom: 12px; display: block; }
+.loading { display: none; text-align: center; padding: 24px; }
+.spinner { width: 32px; height: 32px; border: 3px solid #e8e8e8; border-top-color: #1677ff; border-radius: 50%; animation: spin 0.8s linear infinite; margin: 0 auto 12px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>Word to HTML Converter</h1>
+  <div class="actions">
+    <button class="btn" id="btnCopy" disabled onclick="copyHTML()">复制 HTML</button>
+    <button class="btn" id="btnDownload" disabled onclick="downloadHTML()">下载 HTML</button>
+  </div>
+</div>
+<div class="main">
+  <div class="upload-panel">
+    <div class="upload-zone" id="uploadZone" onclick="document.getElementById('fileInput').click()">
+      <div class="icon">📄</div>
+      <p>点击或拖拽上传 .docx 文件</p>
+      <div class="hint">支持 Word 2007+ 格式</div>
+    </div>
+    <input type="file" id="fileInput" accept=".docx" onchange="handleFile(this.files[0])">
+    <div class="file-info" id="fileInfo">
+      <div class="name" id="fileName"></div>
+      <div class="status" id="fileStatus"></div>
+    </div>
+    <div class="loading" id="loading">
+      <div class="spinner"></div>
+      <div>转换中...</div>
+    </div>
+    <div class="warn-box">
+      <div class="warn-title">⚠ 转换质量提示</div>
+      <ul>
+        <li>图片可能无法完整显示，请对照原文确认</li>
+        <li>复杂表格（含合并单元格）建议逐行核对</li>
+        <li>加粗、下划线、缩进等格式可能存在偏差</li>
+        <li>特殊排版（签名区、附件等）需手动调整</li>
+        <li>转换结果仅供参考，正式合同请以 Word 原文为准</li>
+      </ul>
+    </div>
+  </div>
+  <div class="preview-panel">
+    <div class="preview-header">
+      <span class="dot" id="previewDot"></span>
+      <span id="previewLabel">预览区域</span>
+    </div>
+    <div class="preview-body">
+      <div class="empty" id="emptyHint">
+        <span class="icon">📋</span>
+        <p>上传 Word 文件后在此预览 HTML 效果</p>
+      </div>
+      <iframe id="previewFrame" sandbox="allow-same-origin"></iframe>
+    </div>
+  </div>
+</div>
+<script>
+const uploadZone = document.getElementById('uploadZone');
+const fileInput = document.getElementById('fileInput');
+const fileInfo = document.getElementById('fileInfo');
+const fileName = document.getElementById('fileName');
+const fileStatus = document.getElementById('fileStatus');
+const loading = document.getElementById('loading');
+const previewFrame = document.getElementById('previewFrame');
+const emptyHint = document.getElementById('emptyHint');
+const previewDot = document.getElementById('previewDot');
+const previewLabel = document.getElementById('previewLabel');
+const btnCopy = document.getElementById('btnCopy');
+const btnDownload = document.getElementById('btnDownload');
+
+let currentHTML = null;
+
+uploadZone.addEventListener('dragover', e => { e.preventDefault(); uploadZone.classList.add('dragover'); });
+uploadZone.addEventListener('dragleave', () => uploadZone.classList.remove('dragover'));
+uploadZone.addEventListener('drop', e => {
+  e.preventDefault();
+  uploadZone.classList.remove('dragover');
+  const file = e.dataTransfer.files[0];
+  if (file) handleFile(file);
+});
+
+async function handleFile(file) {
+  if (!file || !file.name.endsWith('.docx')) {
+    showError('仅支持 .docx 格式文件');
+    return;
+  }
+
+  fileName.textContent = file.name;
+  fileInfo.style.display = 'block';
+  fileStatus.textContent = '上传中...';
+  fileStatus.className = 'status';
+  loading.style.display = 'block';
+  currentHTML = null;
+
+  const formData = new FormData();
+  formData.append('file', file);
+
+  try {
+    const res = await fetch('/upload', { method: 'POST', body: formData });
+    const data = await res.json();
+    loading.style.display = 'none';
+
+    if (!res.ok) {
+      showError(data.error || '转换失败');
+      return;
+    }
+
+    currentHTML = data.html;
+    fileStatus.textContent = '转换完成';
+    fileStatus.className = 'status';
+    previewDot.classList.add('active');
+    previewLabel.textContent = file.name;
+    btnCopy.disabled = false;
+    btnDownload.disabled = false;
+
+    emptyHint.style.display = 'none';
+    previewFrame.style.display = 'block';
+    const blob = new Blob(['<!DOCTYPE html>\n' + currentHTML], { type: 'text/html' });
+    previewFrame.src = URL.createObjectURL(blob);
+  } catch (err) {
+    showError('网络错误: ' + err.message);
+    loading.style.display = 'none';
+  }
+}
+
+function showError(msg) {
+  fileStatus.textContent = msg;
+  fileStatus.className = 'status error';
+  previewDot.classList.remove('active');
+  previewLabel.textContent = '预览区域';
+  btnCopy.disabled = true;
+  btnDownload.disabled = true;
+}
+
+function copyHTML() {
+  if (!currentHTML) return;
+  navigator.clipboard.writeText(currentHTML).then(() => {
+    const orig = btnCopy.textContent;
+    btnCopy.textContent = '已复制';
+    btnCopy.classList.add('btn-primary');
+    setTimeout(() => { btnCopy.textContent = orig; btnCopy.classList.remove('btn-primary'); }, 2000);
+  });
+}
+
+function downloadHTML() {
+  if (!currentHTML) return;
+  const blob = new Blob(['<!DOCTYPE html>\n' + currentHTML], { type: 'text/html;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = (fileName.textContent || 'output').replace(/\.docx$/i, '') + '.html';
+  a.click();
+  URL.revokeObjectURL(url);
+}
+</script>
+</body>
+</html>
