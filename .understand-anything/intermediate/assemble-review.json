@@ -1,0 +1,89 @@
+{
+  "reviewTimestamp": "2026-05-28T00:00:00Z",
+  "reviewStatus": "fixed",
+  "summary": {
+    "originalNodes": 58,
+    "originalEdges": 98,
+    "finalNodes": 58,
+    "finalEdges": 102,
+    "nodesUnchanged": true,
+    "edgesAdded": 4,
+    "edgesRemoved": 0
+  },
+  "checks": [
+    {
+      "step": 1,
+      "name": "合并结果合理性检查",
+      "result": "pass",
+      "details": "58 节点 98 边。三个批次节点已正确合并：batch-1 贡献 3 个文档节点，batch-2 贡献 10 个文件+概念节点，batch-3 贡献 45 个文件+function+data 节点。无重复节点。无孤立节点。"
+    },
+    {
+      "step": 2,
+      "name": "悬挂边与缺失类型检查",
+      "result": "fixed",
+      "details": "合并报告称去除了 4 条悬挂边。经核实均因跨批次节点 ID 格式不一致导致误判，而非真正的悬挂边：",
+      "issues": [
+        {
+          "description": "批量 1→批量 2/3 的节点 ID 格式差异",
+          "detail": "batch-1 使用 file:word2html/demo.css 格式引用 demo.css，但 batch-2 的 ID 为 file-word2html/demo.css（连字符而非冒号）。同理适用于 demo.html、README.md。batch-1 的 config:.claude/settings.json 也因前缀格式差异(config: vs file:)与实际节点不匹配。",
+          "fix": "以正确的目标 ID 重新添加 4 条边",
+          "fixed": true
+        }
+      ]
+    },
+    {
+      "step": 3,
+      "name": "跨批次边缺口检查（imports 边验证）",
+      "result": "pass",
+      "details": "关键跨批次 imports 边已存在：",
+      "edgesVerified": [
+        {
+          "source": "file:word2html/server.js",
+          "target": "file:word2html/converter.js",
+          "type": "imports",
+          "status": "present"
+        },
+        {
+          "source": "function:word2html/server.js:handleUpload",
+          "target": "function:word2html/converter.js:docxToHtml",
+          "type": "calls",
+          "status": "present"
+        }
+      ]
+    }
+  ],
+  "fixesApplied": [
+    {
+      "description": "恢复被误删的 CLAUDE.md → demo.css 边",
+      "type": "edge_added",
+      "source": "document:CLAUDE.md",
+      "target": "file-word2html/demo.css",
+      "relationship": "documents"
+    },
+    {
+      "description": "恢复被误删的 CLAUDE.md → demo.html 边",
+      "type": "edge_added",
+      "source": "document:CLAUDE.md",
+      "target": "file-word2html/demo.html",
+      "relationship": "documents"
+    },
+    {
+      "description": "恢复被误删的 ONBOARDING.md → README.md 边",
+      "type": "edge_added",
+      "source": "document:ONBOARDING.md",
+      "target": "file-word2html/README.md",
+      "relationship": "documents"
+    },
+    {
+      "description": "恢复被误删的 ide-json.txt → .claude/settings.json 边",
+      "type": "edge_added",
+      "source": "document:ide-json.txt",
+      "target": "file:.claude/settings.json",
+      "relationship": "related"
+    }
+  ],
+  "unfixedNotes": [
+    "节点 ID 格式在批次间不一致（batch-1 用 document: 前缀，batch-2 用 file-word2html/ 前缀，batch-3 用 file:word2html/ 前缀），但均唯一不冲突，不改动。",
+    "batch-2 的概念节点（concept-converter-core 等）与 batch-3 的实体文件节点（file:word2html/converter.js 等）之间无直接边连接。两者为不同抽象层次（概念 vs 文件实体），现有拓扑已足够，不新增。"
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "nodes": [
+    {
+      "id": "document:CLAUDE.md",
+      "type": "document",
+      "name": "CLAUDE.md",
+      "filePath": "CLAUDE.md",
+      "summary": "项目核心配置文件，包含两部分内容：一是 LLM 编码行为准则（先想再写代码、简单优先、精准修改、目标驱动执行四条铁律及安全/代码风格/输出规则/工作流指导）；二是 Word-to-HTML 转换器项目技术文档，详细描述了从 docx 提取文本、检测加粗/下划线、段落格式、缩进、自动编号、表格、内联格式标签及 CSS 输出的完整转换规则。",
+      "tags": ["coding-guidelines", "project-configuration", "conversion-rules", "documentation"],
+      "complexity": "moderate",
+      "languageNotes": "Markdown 文件，使用两级标题结构组织内容。前半部分为 LLM 行为准则（6 个二级标题），后半部分为项目技术文档（10 个二级/三级标题覆盖完整转换规则）。"
+    },
+    {
+      "id": "document:ONBOARDING.md",
+      "type": "document",
+      "name": "ONBOARDING.md",
+      "filePath": "ONBOARDING.md",
+      "summary": "DanSignal 团队新成员入职指南，包含团队使用 Claude Code 的工作方式统计（67% Build Feature、33% Plan & Design）、常用命令和技能概览，以及新成员的设置清单（代码仓库、MCP 服务器、需了解的技能），末尾含对 Claude 的交互指令以协助 onboarding 流程。",
+      "tags": ["onboarding", "team-guide", "claude-code", "documentation"],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:ide-json.txt",
+      "type": "document",
+      "name": "ide-json.txt",
+      "filePath": "ide-json.txt",
+      "summary": "Claude Code 环境配置笔记和命令速查手册。包含 DeepSeek API 代理环境变量设置（ANTHROPIC_BASE_URL、AUTH_TOKEN、模型映射及权限模式），以及按 6 个类别整理的核心命令清单（核心命令、省 token、文件操作、代码修改、调试、快捷键），末尾附三件套插件介绍（CLAUDE.md 准则文件、ECC 插件、ClaudeHUD 监控面板）。",
+      "tags": ["claude-code", "command-reference", "environment-setup", "configuration", "documentation"],
+      "complexity": "moderate"
+    }
+  ],
+  "edges": [
+    {
+      "source": "document:CLAUDE.md",
+      "target": "file:word2html/converter.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:CLAUDE.md",
+      "target": "file:word2html/server.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:CLAUDE.md",
+      "target": "file:word2html/templates/index.html",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:CLAUDE.md",
+      "target": "file:word2html/demo.css",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:CLAUDE.md",
+      "target": "file:word2html/demo.html",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:ONBOARDING.md",
+      "target": "file:word2html/README.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:ide-json.txt",
+      "target": "document:CLAUDE.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:ide-json.txt",
+      "target": "config:.claude/settings.json",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ]
+}

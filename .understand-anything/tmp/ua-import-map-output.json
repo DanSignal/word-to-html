@@ -1,0 +1,29 @@
+{
+  "scriptCompleted": true,
+  "stats": {
+    "filesScanned": 17,
+    "filesWithImports": 1,
+    "totalEdges": 1
+  },
+  "importMap": {
+    ".claude/settings.json": [],
+    ".understand-anything/.understandignore": [],
+    ".understand-anything/config.json": [],
+    "CLAUDE.md": [],
+    "ide-json.txt": [],
+    "ONBOARDING.md": [],
+    "word2html/converter.js": [],
+    "word2html/demo.css": [],
+    "word2html/demo.html": [],
+    "word2html/package.json": [],
+    "word2html/README.md": [],
+    "word2html/server.js": [
+      "word2html/converter.js"
+    ],
+    "word2html/templates/index.html": [],
+    "word2html/testDemo/农商快贷.docx": [],
+    "word2html/testDemo/农商快贷.html": [],
+    "word2html/testDemo/西藏银行.docx": [],
+    "word2html/testDemo/西藏银行.html": []
+  }
+}

@@ -1,0 +1,265 @@
+{
+  "batch": 2,
+  "files": [
+    "word2html/README.md",
+    "word2html/demo.css",
+    "word2html/demo.html",
+    "word2html/package.json"
+  ],
+  "nodes": [
+    {
+      "id": "file-word2html/README.md",
+      "type": "documentation",
+      "name": "README.md",
+      "path": "word2html/README.md",
+      "summary": "项目说明文档，描述 docx-to-html 转换工具的功能定位、环境要求（Node.js >= 18）、启动方式（npm install && npm start）、项目文件结构、运行原理（adm-zip 解压 -> @xmldom/xmldom 解析 XML -> 组装 HTML 片段）、已知限制（SDT 表单域遗漏、字体/字号不保留、垂直合并单元格近似算法、编号计数器不重置等）。正式合同建议以 Word 文件为准。",
+      "tags": ["文档", "项目说明", "架构描述", "已知限制", "注意事项"],
+      "languageNotes": "markdown 格式，中文撰写，技术术语（Node.js, Express, ZIP, XML）保留英文。57 行，偏短。"
+    },
+    {
+      "id": "file-word2html/demo.css",
+      "type": "markup",
+      "name": "demo.css",
+      "path": "word2html/demo.css",
+      "summary": "转换输出的 CSS 样式基准文件，定义合同预览页面的完整样式体系。包含通用 reset（*盒模型、ul/li 去样式、h1-p 重置）、布局类（.container、.clearFix、.show/.hide）、合同专属类（.contract 内边距、.title 居中标题、.indent 首行缩进 2rem、.center 居中、.bold/.weight 加粗）、表格样式（.tb 居中黑边框、tr/td/th 固定高度 30px、word-break）。中文字体优先使用微软雅黑。",
+      "tags": ["CSS", "样式定义", "合同排版", "输出规范", "Reset样式"],
+      "languageNotes": "CSS 文件，67 行。类名使用英文（.contract、.title、.indent、.tb 等），注释极少。关键样式：缩进 2rem、标题行高 2.5em、表格居中黑边框。"
+    },
+    {
+      "id": "file-word2html/demo.html",
+      "type": "markup",
+      "name": "demo.html",
+      "path": "word2html/demo.html",
+      "summary": "转换器的预期输出参考文件（400 行），内含一份完整的「西藏银行智慧零贷个人信息保护政策」文档。展示了转换器应生成的全部 HTML 标记模式：文档标题（<p class=\"title\"><b><span class=\"weight\">）、右对齐日期（<p style=\"text-align: right;\">）、粗体章节标题、首行缩进正文（<p class=\"indent\">）、空段落（&nbsp;）、加粗+下划线组合格式（<u><b><span class=\"weight\">）、表格（<table class=\"tb\"> 含 colspan=\"5\" 合并单元格）。编号条目（一、二、三...）以纯文本形式嵌入段落中。",
+      "tags": ["参考输出", "HTML模板", "格式示例", "转换目标", "合同文档"],
+      "languageNotes": "HTML 文件，400 行。内嵌完整 <style> 块引用 demo.css 样式。标签结构严格遵循 converter.js 的输出约定：<div class=\"contract\"> 内包含 <p class=\"title\">、<p class=\"indent\">、<p style=\"text-align: right;\">、<table class=\"tb\"> 等。中文内容为金融行业个人信息保护政策。"
+    },
+    {
+      "id": "file-word2html/package.json",
+      "type": "config",
+      "name": "package.json",
+      "path": "word2html/package.json",
+      "summary": "Node.js 项目配置文件。项目名称 docx-to-html，版本 1.0.0，入口文件 server.js。定义 4 项运行时依赖：adm-zip ^0.5.16（ZIP 解压，用于读取 .docx 内部 XML）、@xmldom/xmldom ^0.8.10（XML DOM 解析，用于遍历文档 XML 节点树）、express ^4.21.0（Web 服务器框架）、multer ^1.4.5-lts.1（文件上传中间件处理 multipart/form-data）。start 脚本为 node server.js。",
+      "tags": ["配置", "依赖管理", "Node.js", "项目元数据", "npm"],
+      "languageNotes": "JSON 格式，15 行。dependencies 共 4 个包，均为 docx 解析和 Web 服务的核心依赖。无 devDependencies。"
+    },
+    {
+      "id": "concept-nodejs-runtime",
+      "type": "concept",
+      "name": "Node.js 运行时环境",
+      "summary": "项目的运行基础，要求 Node.js >= 18。Express 服务器运行在 Node.js 之上，所有依赖（adm-zip, @xmldom/xmldom, multer）均为 npm 包。",
+      "tags": ["运行时", "环境要求", "Node.js"],
+      "languageNotes": "概念节点，从 README.md 和 package.json 中提取。"
+    },
+    {
+      "id": "concept-express-server",
+      "type": "concept",
+      "name": "Express Web 服务器",
+      "summary": "项目的 Web 框架，在 server.js 中初始化。负责路由（文件上传端点、转换端点、静态文件服务）、集成 multer 中间件、监听 5000 端口。",
+      "tags": ["Web框架", "路由", "中间件"],
+      "languageNotes": "概念节点，从 package.json 依赖和 README.md 架构描述中提取。"
+    },
+    {
+      "id": "concept-adm-zip",
+      "type": "concept",
+      "name": "adm-zip ZIP 解压库",
+      "summary": "用于解压 .docx 文件（本质是 ZIP 压缩包），提取 word/document.xml、word/styles.xml、word/numbering.xml、word/_rels/document.xml.rels 等内部 XML 文件供后续解析。",
+      "tags": ["ZIP", "解压", "docx结构"],
+      "languageNotes": "概念节点，从 package.json 依赖和 README.md 运行原理中提取。"
+    },
+    {
+      "id": "concept-xmldom-parser",
+      "type": "concept",
+      "name": "@xmldom/xmldom XML 解析库",
+      "summary": "基于 DOM 的 XML 解析器，用于遍历 .docx 内部的 XML 节点树。核心功能包括：提取 w:t 文本节点（含 w:ins 和 w:sdt 内部）、检测 w:rPr/b/u 格式标记、读取 w:pPr/w:ind 缩进信息、解析 w:numPr 编号映射、提取 w:tbl 表格结构和 w:gridSpan 合并单元格。",
+      "tags": ["XML解析", "DOM", "文档遍历"],
+      "languageNotes": "概念节点，从 package.json 依赖和 README.md 技术原理中提取。"
+    },
+    {
+      "id": "concept-multer-upload",
+      "type": "concept",
+      "name": "multer 文件上传中间件",
+      "summary": "Express 中间件，处理 .docx 文件的 multipart/form-data 上传。在上传后将临时文件传递给 converter.js 进行转换处理。",
+      "tags": ["文件上传", "中间件", "multipart"],
+      "languageNotes": "概念节点，从 package.json 依赖和 README.md 架构描述中提取。"
+    },
+    {
+      "id": "concept-converter-core",
+      "type": "concept",
+      "name": "converter.js 核心转换逻辑",
+      "summary": "项目的核心模块，实现 docx XML -> HTML 的全部转换规则：段落样式解析、内联格式（加粗/下划线）检测、标题/正文/章节分类、自动编号（japaneseCounting 中文计数和十进制）、表格+合并单元格处理、图片提取、demo.css 内嵌。位于 word2html/converter.js。",
+      "tags": ["核心逻辑", "XML转HTML", "格式解析", "编号处理"],
+      "languageNotes": "概念节点，从 README.md 项目结构和运行原理中提取。实际代码在 converter.js（batch-1 分析）。"
+    },
+    {
+      "id": "concept-output-html-spec",
+      "type": "concept",
+      "name": "输出 HTML 格式规范",
+      "summary": "转换器输出的 HTML 片段遵循约定：<style> 块内嵌 demo.css 内容，<div class=\"contract\"> 包裹所有段落。段落类型包括：<p class=\"title\">（标题居中）、<p class=\"indent\">（首行缩进正文）、<p style=\"text-align: right;\">（右对齐）、<table class=\"tb\">（表格）。加粗用 <b><span class=\"weight\">，下划线用 <u>，组合用 <u><b><span class=\"weight\">。",
+      "tags": ["输出格式", "HTML约定", "CSS类规范"],
+      "languageNotes": "概念节点，从 demo.html（参考输出）和 README.md 转换规则中提取。"
+    },
+    {
+      "id": "concept-numbering-system",
+      "type": "concept",
+      "name": "自动编号系统",
+      "summary": "从 word/numbering.xml 读取编号定义，支持两种格式：japaneseCounting（中文数字：一、二、三...）用于章标题；decimal（十进制：1. 2. 3. 或 （1）（2）（3））用于节标题。按 (numId, ilvl) 分组追踪计数器，计数器可能不重置。",
+      "tags": ["编号", "japaneseCounting", "decimal", "计数器"],
+      "languageNotes": "概念节点，从 README.md 转换规则中提取。"
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-readme-desc-packagejson",
+      "source": "file-word2html/README.md",
+      "target": "file-word2html/package.json",
+      "relationship": "describes",
+      "label": "README 描述项目配置信息（名称、版本、入口、依赖）",
+      "direction": "directed"
+    },
+    {
+      "id": "edge-readme-desc-democss",
+      "source": "file-word2html/README.md",
+      "target": "file-word2html/demo.css",
+      "relationship": "mentions",
+      "label": "README 将 demo.css 列为输出 HTML 的内嵌样式基准",
+      "direction": "directed"
+    },
+    {
+      "id": "edge-readme-desc-demohtml",
+      "source": "file-word2html/README.md",
+      "target": "file-word2html/demo.html",
+      "relationship": "mentions",
+      "label": "README 将 demo.html 列为预期输出参考",
+      "direction": "directed"
+    },
+    {
+      "id": "edge-demohtml-uses-democss",
+      "source": "file-word2html/demo.html",
+      "target": "file-word2html/demo.css",
+      "relationship": "depends_on",
+      "label": "demo.html 内嵌 <style> 块引用 demo.css 的全部样式定义",
+      "direction": "directed"
+    },
+    {
+      "id": "edge-demohtml-spec-converter",
+      "source": "file-word2html/demo.html",
+      "target": "concept-output-html-spec",
+      "relationship": "exemplifies",
+      "label": "demo.html 是转换器输出格式规范的具体实例",
+      "direction": "directed"
+    },
+    {
+      "id": "edge-democss-defines-output-spec",
+      "source": "file-word2html/demo.css",
+      "target": "concept-output-html-spec",
+      "relationship": "defines_style",
+      "label": "demo.css 定义输出格式规范中的全部 CSS 类",
+      "direction": "directed"
+    },
+    {
+      "id": "edge-readme-desc-converter-core",
+      "source": "file-word2html/README.md",
+      "target": "concept-converter-core",
+      "relationship": "describes",
+      "label": "README 描述 converter.js 的核心转换逻辑",
+      "direction": "directed"
+    },
+    {
+      "id": "edge-readme-desc-numbering",
+      "source": "file-word2html/README.md",
+      "target": "concept-numbering-system",
+      "relationship": "describes",
+      "label": "README 说明自动编号系统的格式和限制",
+      "direction": "directed"
+    },
+    {
+      "id": "edge-readme-desc-nodejs",
+      "source": "file-word2html/README.md",
+      "target": "concept-nodejs-runtime",
+      "relationship": "requires",
+      "label": "README 要求 Node.js >= 18",
+      "direction": "directed"
+    },
+    {
+      "id": "edge-readme-desc-express",
+      "source": "file-word2html/README.md",
+      "target": "concept-express-server",
+      "relationship": "describes",
+      "label": "README 说明 Express 服务处理文件上传",
+      "direction": "directed"
+    },
+    {
+      "id": "edge-readme-desc-admzip",
+      "source": "file-word2html/README.md",
+      "target": "concept-adm-zip",
+      "relationship": "describes",
+      "label": "README 说明 adm-zip 用于解压 docx",
+      "direction": "directed"
+    },
+    {
+      "id": "edge-readme-desc-xmldom",
+      "source": "file-word2html/README.md",
+      "target": "concept-xmldom-parser",
+      "relationship": "describes",
+      "label": "README 说明 @xmldom/xmldom 用于 XML 解析",
+      "direction": "directed"
+    },
+    {
+      "id": "edge-packagejson-dep-express",
+      "source": "file-word2html/package.json",
+      "target": "concept-express-server",
+      "relationship": "declares_dependency",
+      "label": "package.json 声明 express ^4.21.0 依赖",
+      "direction": "directed"
+    },
+    {
+      "id": "edge-packagejson-dep-admzip",
+      "source": "file-word2html/package.json",
+      "target": "concept-adm-zip",
+      "relationship": "declares_dependency",
+      "label": "package.json 声明 adm-zip ^0.5.16 依赖",
+      "direction": "directed"
+    },
+    {
+      "id": "edge-packagejson-dep-xmldom",
+      "source": "file-word2html/package.json",
+      "target": "concept-xmldom-parser",
+      "relationship": "declares_dependency",
+      "label": "package.json 声明 @xmldom/xmldom ^0.8.10 依赖",
+      "direction": "directed"
+    },
+    {
+      "id": "edge-packagejson-dep-multer",
+      "source": "file-word2html/package.json",
+      "target": "concept-multer-upload",
+      "relationship": "declares_dependency",
+      "label": "package.json 声明 multer ^1.4.5-lts.1 依赖",
+      "direction": "directed"
+    },
+    {
+      "id": "edge-readme-structure-ref",
+      "source": "file-word2html/README.md",
+      "target": "concept-converter-core",
+      "relationship": "file_reference",
+      "label": "README 项目结构中列出 converter.js 为核心转换文件",
+      "direction": "directed"
+    },
+    {
+      "id": "edge-converter-produces-output",
+      "source": "concept-converter-core",
+      "target": "concept-output-html-spec",
+      "relationship": "produces",
+      "label": "converter.js 生成符合输出格式规范的 HTML 片段",
+      "direction": "directed"
+    },
+    {
+      "id": "edge-converter-uses-numbering",
+      "source": "concept-converter-core",
+      "target": "concept-numbering-system",
+      "relationship": "implements",
+      "label": "converter.js 实现自动编号逻辑（japaneseCounting / decimal）",
+      "direction": "directed"
+    }
+  ]
+}

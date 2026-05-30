@@ -1,0 +1,984 @@
+{
+  "batch": 3,
+  "totalFiles": 10,
+  "nodes": [
+    {
+      "id": "file:.claude/settings.json",
+      "filePath": ".claude/settings.json",
+      "type": "file",
+      "fileCategory": "config",
+      "language": "json",
+      "summary": "Claude Code 的插件配置，启用 understand-anything 插件",
+      "tags": ["配置", "Claude Code", "插件"],
+      "languageNotes": "JSON 格式，仅包含插件启用开关",
+      "lines": 5,
+      "size": "5 lines"
+    },
+    {
+      "id": "file:.understand-anything/.understandignore",
+      "filePath": ".understand-anything/.understandignore",
+      "type": "file",
+      "fileCategory": "code",
+      "language": "unknown",
+      "summary": "understand-anything 分析工具的忽略规则配置，遵循 .gitignore 语法模式",
+      "tags": ["配置", "忽略规则", "分析过滤"],
+      "languageNotes": "使用 gitignore 风格 glob 模式，默认排除 node_modules、.git、dist 等",
+      "lines": 19,
+      "size": "19 lines"
+    },
+    {
+      "id": "file:.understand-anything/config.json",
+      "filePath": ".understand-anything/config.json",
+      "type": "file",
+      "fileCategory": "config",
+      "language": "json",
+      "summary": "understand-anything 工具输出语言配置，设置为中文",
+      "tags": ["配置", "输出语言", "zh"],
+      "languageNotes": "单字段 JSON，outputLanguage 设为 zh",
+      "lines": 1,
+      "size": "1 line"
+    },
+    {
+      "id": "file:word2html/converter.js",
+      "filePath": "word2html/converter.js",
+      "type": "file",
+      "fileCategory": "code",
+      "language": "javascript",
+      "summary": "Word docx 转 HTML 的核心转换引擎，通过 XML 级别解析处理文本提取、格式检测、编号、表格、图片等",
+      "tags": ["核心模块", "docx解析", "HTML生成", "XML操作", "格式转换"],
+      "languageNotes": "使用 adm-zip 解压 docx，@xmldom/xmldom 解析 XML，不依赖 python-docx 或 mammoth",
+      "lines": 749,
+      "size": "749 lines",
+      "exports": ["docxToHtml"],
+      "imports": ["fs", "path", "adm-zip", "@xmldom/xmldom"]
+    },
+    {
+      "id": "file:word2html/server.js",
+      "filePath": "word2html/server.js",
+      "type": "file",
+      "fileCategory": "code",
+      "language": "javascript",
+      "summary": "Express Web 服务入口，处理文件上传并将请求转发给 converter.js 进行转换",
+      "tags": ["服务器", "Express", "文件上传", "路由"],
+      "languageNotes": "使用 multer 处理文件上传，临时存储于系统 tmp 目录",
+      "lines": 59,
+      "size": "59 lines",
+      "exports": [],
+      "imports": ["express", "multer", "path", "fs", "./converter"]
+    },
+    {
+      "id": "file:word2html/templates/index.html",
+      "filePath": "word2html/templates/index.html",
+      "type": "file",
+      "fileCategory": "markup",
+      "language": "html",
+      "summary": "前端单页应用，提供 docx 文件上传、拖拽支持和 iframe 实时预览",
+      "tags": ["前端界面", "上传", "预览", "单页应用"],
+      "languageNotes": "内嵌 CSS 和 JavaScript，通过 fetch API 与 /upload 接口通信",
+      "lines": 195,
+      "size": "195 lines"
+    },
+    {
+      "id": "file:word2html/testDemo/农商快贷.docx",
+      "filePath": "word2html/testDemo/农商快贷.docx",
+      "type": "file",
+      "fileCategory": "code",
+      "language": "docx",
+      "summary": "测试用 Word 文档——农商快贷个人信息保护政策，用于验证文档转换效果",
+      "tags": ["测试数据", "docx", "合同文档"],
+      "languageNotes": "二进制 docx 格式，包含标题、表格、编号列表、加粗/下划线格式",
+      "lines": 191,
+      "size": "binary"
+    },
+    {
+      "id": "file:word2html/testDemo/农商快贷.html",
+      "filePath": "word2html/testDemo/农商快贷.html",
+      "type": "file",
+      "fileCategory": "markup",
+      "language": "html",
+      "summary": "农商快贷 docx 转换后的期望输出 HTML，含完整 CSS 样式和富文本格式",
+      "tags": ["测试期望输出", "HTML", "合同文档"],
+      "languageNotes": "包含 contract 容器、title/indent 类、表格(tb)、加粗下划线等标签结构",
+      "lines": 310,
+      "size": "310 lines"
+    },
+    {
+      "id": "file:word2html/testDemo/西藏银行.docx",
+      "filePath": "word2html/testDemo/西藏银行.docx",
+      "type": "file",
+      "fileCategory": "code",
+      "language": "docx",
+      "summary": "测试用 Word 文档——西藏银行智慧零贷个人信息保护政策，用于验证文档转换效果",
+      "tags": ["测试数据", "docx", "合同文档"],
+      "languageNotes": "二进制 docx 格式，包含标题、表格、编号列表、加粗/下划线格式",
+      "lines": 199,
+      "size": "binary"
+    },
+    {
+      "id": "file:word2html/testDemo/西藏银行.html",
+      "filePath": "word2html/testDemo/西藏银行.html",
+      "type": "file",
+      "fileCategory": "markup",
+      "language": "html",
+      "summary": "西藏银行 docx 转换后的期望输出 HTML，含完整 CSS 样式和富文本格式",
+      "tags": ["测试期望输出", "HTML", "合同文档"],
+      "languageNotes": "包含 contract 容器、title/indent 类、表格(tb)、加粗下划线等标签结构",
+      "lines": 298,
+      "size": "298 lines"
+    },
+    {
+      "id": "function:word2html/converter.js:tag",
+      "filePath": "word2html/converter.js",
+      "type": "function",
+      "name": "tag",
+      "language": "javascript",
+      "summary": "XML 标签名包装函数，兼容 @xmldom 的非命名空间感知选择器",
+      "tags": ["辅助函数", "XML", "命名空间"],
+      "languageNotes": "因 @xmldom 不支持命名空间选择器，直接返回原名称",
+      "startLine": 24,
+      "endLine": 26
+    },
+    {
+      "id": "function:word2html/converter.js:getLocalName",
+      "filePath": "word2html/converter.js",
+      "type": "function",
+      "name": "getLocalName",
+      "language": "javascript",
+      "summary": "获取 XML 元素的本地名称，兼容不同 DOM 实现",
+      "tags": ["辅助函数", "XML", "DOM"],
+      "languageNotes": "优先使用 localName，回退到 nodeName",
+      "startLine": 28,
+      "endLine": 30
+    },
+    {
+      "id": "function:word2html/converter.js:isInsideDel",
+      "filePath": "word2html/converter.js",
+      "type": "function",
+      "name": "isInsideDel",
+      "language": "javascript",
+      "summary": "检查 XML 节点是否位于修订删除(w:del)标记内，用于排除已删除文本",
+      "tags": ["文本提取", "修订标记", "过滤"],
+      "languageNotes": "遍历父节点链查找 del 标签",
+      "startLine": 36,
+      "endLine": 43
+    },
+    {
+      "id": "function:word2html/converter.js:getAllText",
+      "filePath": "word2html/converter.js",
+      "type": "function",
+      "name": "getAllText",
+      "language": "javascript",
+      "summary": "递归提取段落元素中所有 w:t 元素的文本，排除 w:del 内的内容",
+      "tags": ["文本提取", "XML遍历", "核心函数"],
+      "languageNotes": "递归遍历子节点，只提取 ELEMENT_NODE 类型的 w:t 文本",
+      "startLine": 45,
+      "endLine": 57
+    },
+    {
+      "id": "function:word2html/converter.js:buildCharStyleCache",
+      "filePath": "word2html/converter.js",
+      "type": "function",
+      "name": "buildCharStyleCache",
+      "language": "javascript",
+      "summary": "解析 styles.xml 中的字符样式定义，构建 styleId 到加粗/下划线属性的映射缓存",
+      "tags": ["样式解析", "缓存", "加粗检测", "下划线检测"],
+      "languageNotes": "只处理 type=character 的样式，读取 w:b 和 w:u 属性",
+      "startLine": 63,
+      "endLine": 93
+    },
+    {
+      "id": "function:word2html/converter.js:findChild",
+      "filePath": "word2html/converter.js",
+      "type": "function",
+      "name": "findChild",
+      "language": "javascript",
+      "summary": "在父元素中查找第一个匹配 localName 的子元素",
+      "tags": ["DOM工具", "查找", "XML"],
+      "languageNotes": "只搜索直接子节点，不递归",
+      "startLine": 95,
+      "endLine": 100
+    },
+    {
+      "id": "function:word2html/converter.js:findChildren",
+      "filePath": "word2html/converter.js",
+      "type": "function",
+      "name": "findChildren",
+      "language": "javascript",
+      "summary": "在父元素中查找所有匹配 localName 的子元素",
+      "tags": ["DOM工具", "查找", "XML"],
+      "languageNotes": "只搜索直接子节点，返回数组",
+      "startLine": 102,
+      "endLine": 108
+    },
+    {
+      "id": "function:word2html/converter.js:findAllDescendants",
+      "filePath": "word2html/converter.js",
+      "type": "function",
+      "name": "findAllDescendants",
+      "language": "javascript",
+      "summary": "递归查找父元素下所有匹配 localName 的后代元素",
+      "tags": ["DOM工具", "查找", "XML", "递归"],
+      "languageNotes": "递归遍历所有后代节点",
+      "startLine": 110,
+      "endLine": 120
+    },
+    {
+      "id": "function:word2html/converter.js:getRunFormatting",
+      "filePath": "word2html/converter.js",
+      "type": "function",
+      "name": "getRunFormatting",
+      "language": "javascript",
+      "summary": "解析 w:r 元素的格式信息：先查字符样式引用，再应用直接格式覆盖",
+      "tags": ["格式检测", "加粗", "下划线", "样式解析"],
+      "languageNotes": "直接格式( w:b / w:u )覆盖字符样式；val=0/false 表示明确取消加粗",
+      "startLine": 126,
+      "endLine": 158
+    },
+    {
+      "id": "function:word2html/converter.js:getParaAlignment",
+      "filePath": "word2html/converter.js",
+      "type": "function",
+      "name": "getParaAlignment",
+      "language": "javascript",
+      "summary": "获取段落的对齐方式（居中、右对齐等）",
+      "tags": ["段落格式", "对齐方式"],
+      "languageNotes": "读取 w:jc 元素的 val 属性",
+      "startLine": 164,
+      "endLine": 171
+    },
+    {
+      "id": "function:word2html/converter.js:getExplicitIndent",
+      "filePath": "word2html/converter.js",
+      "type": "function",
+      "name": "getExplicitIndent",
+      "language": "javascript",
+      "summary": "检测段落是否有显式缩进（firstLine 或 left 属性）",
+      "tags": ["段落格式", "缩进检测"],
+      "languageNotes": "读取 w:ind 元素的 firstLine 和 left 属性，任一大于 0 即视为有缩进",
+      "startLine": 173,
+      "endLine": 184
+    },
+    {
+      "id": "function:word2html/converter.js:buildStyleIndentCache",
+      "filePath": "word2html/converter.js",
+      "type": "function",
+      "name": "buildStyleIndentCache",
+      "language": "javascript",
+      "summary": "解析 styles.xml 中所有段落样式的缩进定义，构建有缩进的样式 ID 集合",
+      "tags": ["样式解析", "缩进", "缓存"],
+      "languageNotes": "检查 firstLine、left、firstLineChars 属性，任一存在即记入缓存",
+      "startLine": 186,
+      "endLine": 211
+    },
+    {
+      "id": "function:word2html/converter.js:buildNumMapping",
+      "filePath": "word2html/converter.js",
+      "type": "function",
+      "name": "buildNumMapping",
+      "language": "javascript",
+      "summary": "解析 numbering.xml，构建 numId 到 abstractNumId 和各级编号格式的完整映射",
+      "tags": ["编号解析", "XML", "映射构建"],
+      "languageNotes": "同时处理 lvlOverride 中的 startOverride 覆盖值",
+      "startLine": 217,
+      "endLine": 278
+    },
+    {
+      "id": "function:word2html/converter.js:getNumInfo",
+      "filePath": "word2html/converter.js",
+      "type": "function",
+      "name": "getNumInfo",
+      "language": "javascript",
+      "summary": "从段落元素的 pPr/numPr 中解析编号信息，包括 numId、级别、格式和起始覆盖",
+      "tags": ["编号解析", "段落分析"],
+      "languageNotes": "返回 numId、ilvl、numBold、numFmt、startOverride 对象",
+      "startLine": 280,
+      "endLine": 316
+    },
+    {
+      "id": "function:word2html/converter.js:formatNumber",
+      "filePath": "word2html/converter.js",
+      "type": "function",
+      "name": "formatNumber",
+      "language": "javascript",
+      "summary": "根据编号格式(japaneseCounting/decimal/lowerLetter/lowerRoman)将计数格式化为对应文本",
+      "tags": ["编号格式化", "中文计数", "罗马数字"],
+      "languageNotes": "支持日文/中文计数、十进制、小写字母、小写罗马数字格式，用 template 替换 %1/%2/%3",
+      "startLine": 318,
+      "endLine": 338
+    },
+    {
+      "id": "function:word2html/converter.js:toRoman",
+      "filePath": "word2html/converter.js",
+      "type": "function",
+      "name": "toRoman",
+      "language": "javascript",
+      "summary": "将数字转换为小写罗马数字字符串",
+      "tags": ["辅助函数", "罗马数字", "格式转换"],
+      "languageNotes": "使用贪心算法从大到小匹配罗马数字符号",
+      "startLine": 340,
+      "endLine": 349
+    },
+    {
+      "id": "function:word2html/converter.js:convertParagraph",
+      "filePath": "word2html/converter.js",
+      "type": "function",
+      "name": "convertParagraph",
+      "language": "javascript",
+      "summary": "核心段落转换函数：处理文本提取、编号前缀、run 级格式、缩进逻辑和 HTML 标签生成",
+      "tags": ["核心函数", "段落转换", "格式处理", "HTML生成"],
+      "languageNotes": "综合处理标题居中/右对齐/章节标题/正文缩进等多种段落类型，区分 japaneseCounting 和 decimal 编号",
+      "startLine": 355,
+      "endLine": 461
+    },
+    {
+      "id": "function:word2html/converter.js:convertTable",
+      "filePath": "word2html/converter.js",
+      "type": "function",
+      "name": "convertTable",
+      "language": "javascript",
+      "summary": "表格转换函数：处理单元格文本、gridSpan(colspan)、vMerge(rowspan)、图片和格式",
+      "tags": ["核心函数", "表格转换", "合并单元格", "HTML生成"],
+      "languageNotes": "通过 rowspanTracker 追踪跨行合并，支持 w:gridSpan 和 w:vMerge",
+      "startLine": 467,
+      "endLine": 591
+    },
+    {
+      "id": "function:word2html/converter.js:buildImageMap",
+      "filePath": "word2html/converter.js",
+      "type": "function",
+      "name": "buildImageMap",
+      "language": "javascript",
+      "summary": "解析 word/_rels/document.xml.rels 中的图片关系，将图片提取为 base64 data URL 映射",
+      "tags": ["图片提取", "base64", "关系解析"],
+      "languageNotes": "读取关系文件中的 image 类型关系，转换为 data:image/{ext};base64 格式",
+      "startLine": 602,
+      "endLine": 638
+    },
+    {
+      "id": "function:word2html/converter.js:extractImageHtml",
+      "filePath": "word2html/converter.js",
+      "type": "function",
+      "name": "extractImageHtml",
+      "language": "javascript",
+      "summary": "从 w:drawing 元素中查找图片引用并生成 img HTML 标签",
+      "tags": ["图片提取", "HTML生成", "XML遍历"],
+      "languageNotes": "通过 r:embed 属性在 drawing 树中递归查找 blip 元素",
+      "startLine": 640,
+      "endLine": 678
+    },
+    {
+      "id": "function:word2html/converter.js:docxToHtml",
+      "filePath": "word2html/converter.js",
+      "type": "function",
+      "name": "docxToHtml",
+      "language": "javascript",
+      "summary": "主入口函数：解压 docx、读取 document.xml/styles.xml/numbering.xml、构建缓存、遍历 body 生成完整 HTML",
+      "tags": ["主入口", "docx解析", "HTML生成", "编排"],
+      "languageNotes": "返回包含 CSS + div.contract 的 HTML 片段，内嵌 processChildren 递归处理 sdt/hyperlink 包装器",
+      "startLine": 684,
+      "endLine": 747
+    },
+    {
+      "id": "function:word2html/converter.js:processChildren",
+      "filePath": "word2html/converter.js",
+      "type": "function",
+      "name": "processChildren",
+      "language": "javascript",
+      "summary": "递归处理器：遍历 body 的子元素，遇到段落/表格直接转换，遇到 sdt/hyperlink 包装器则递归",
+      "tags": ["内部函数", "递归", "元素遍历"],
+      "languageNotes": "用于处理 Word 结构化文档标签和超链接包装器内的嵌套段落和表格",
+      "startLine": 719,
+      "endLine": 741
+    },
+    {
+      "id": "constant:word2html/converter.js:CHINESE_NUMS",
+      "filePath": "word2html/converter.js",
+      "type": "data",
+      "name": "CHINESE_NUMS",
+      "language": "javascript",
+      "summary": "中文数字映射表：将数字 1-20 映射为中文数字（一 到 二十）",
+      "tags": ["常量", "中文数字", "编号"],
+      "languageNotes": "索引 0 为空字符串，用于 japaneseCounting 格式的编号输出",
+      "startLine": 7,
+      "endLine": 8
+    },
+    {
+      "id": "constant:word2html/converter.js:CSS",
+      "filePath": "word2html/converter.js",
+      "type": "data",
+      "name": "CSS",
+      "language": "javascript",
+      "summary": "使用 IIFE 加载 demo.css 文件内容包装为 style 标签，失败时返回空 style",
+      "tags": ["常量", "CSS", "加载"],
+      "languageNotes": "在模块加载时同步读取文件，以 style 标签形式嵌入最终 HTML",
+      "startLine": 11,
+      "endLine": 19
+    },
+    {
+      "id": "constant:word2html/converter.js:NS",
+      "filePath": "word2html/converter.js",
+      "type": "data",
+      "name": "NS",
+      "language": "javascript",
+      "summary": "WordprocessingML 主命名空间 URI",
+      "tags": ["常量", "XML命名空间", "Office"],
+      "languageNotes": "http://schemas.openxmlformats.org/wordprocessingml/2006/main",
+      "startLine": 22,
+      "endLine": 22
+    },
+    {
+      "id": "function:word2html/server.js:handleRoot",
+      "filePath": "word2html/server.js",
+      "type": "function",
+      "name": "GET /",
+      "language": "javascript",
+      "summary": "GET 根路由，提供 index.html 前端页面",
+      "tags": ["路由", "GET", "页面服务"],
+      "languageNotes": "使用 express.static 和 res.sendFile 提供静态文件",
+      "startLine": 27,
+      "endLine": 29
+    },
+    {
+      "id": "function:word2html/server.js:handleUpload",
+      "filePath": "word2html/server.js",
+      "type": "function",
+      "name": "POST /upload",
+      "language": "javascript",
+      "summary": "文件上传和转换路由：接收 docx 文件，调用 converter.docxToHtml 转换，返回 JSON 结果",
+      "tags": ["路由", "POST", "文件上传", "转换"],
+      "languageNotes": "上传后使用临时文件路径调用转换函数，转换后删除临时文件",
+      "startLine": 31,
+      "endLine": 45
+    },
+    {
+      "id": "function:word2html/server.js:errorHandler",
+      "filePath": "word2html/server.js",
+      "type": "function",
+      "name": "errorHandler",
+      "language": "javascript",
+      "summary": "Express 全局错误处理中间件，处理 multer 错误和其他异常",
+      "tags": ["中间件", "错误处理"],
+      "languageNotes": "区分 MulterError 和普通 Error，返回 400 状态码",
+      "startLine": 47,
+      "endLine": 55
+    },
+    {
+      "id": "function:word2html/server.js:startServer",
+      "filePath": "word2html/server.js",
+      "type": "function",
+      "name": "app.listen",
+      "language": "javascript",
+      "summary": "启动 Express 服务器，监听 PORT 环境变量或默认 5000 端口",
+      "tags": ["服务器", "启动"],
+      "languageNotes": "使用 process.env.PORT || 5000",
+      "startLine": 57,
+      "endLine": 59
+    },
+    {
+      "id": "constant:word2html/server.js:uploadDir",
+      "filePath": "word2html/server.js",
+      "type": "data",
+      "name": "uploadDir",
+      "language": "javascript",
+      "summary": "multer 文件上传临时目录，位于系统 tmp 目录下",
+      "tags": ["常量", "临时目录", "上传"],
+      "languageNotes": "创建于 require('os').tmpdir()/docx_uploads",
+      "startLine": 10,
+      "endLine": 11
+    },
+    {
+      "id": "constant:word2html/templates/index.html:handleFile",
+      "filePath": "word2html/templates/index.html",
+      "type": "function",
+      "name": "handleFile",
+      "language": "javascript",
+      "summary": "前端文件处理函数：校验格式、上传到 /upload 接口、接收 HTML 并渲染到 iframe",
+      "tags": ["前端逻辑", "文件上传", "异步", "fetch"],
+      "languageNotes": "使用 FormData + fetch API，将返回的 HTML 通过 Blob URL 渲染到 iframe",
+      "startLine": 120,
+      "endLine": 162
+    },
+    {
+      "id": "constant:word2html/templates/index.html:copyHTML",
+      "filePath": "word2html/templates/index.html",
+      "type": "function",
+      "name": "copyHTML",
+      "language": "javascript",
+      "summary": "复制转换后的 HTML 到剪贴板",
+      "tags": ["前端逻辑", "剪贴板"],
+      "languageNotes": "使用 navigator.clipboard.writeText API",
+      "startLine": 173,
+      "endLine": 181
+    },
+    {
+      "id": "constant:word2html/templates/index.html:downloadHTML",
+      "filePath": "word2html/templates/index.html",
+      "type": "function",
+      "name": "downloadHTML",
+      "language": "javascript",
+      "summary": "下载转换后的 HTML 文件，文件名基于原 docx 文件名生成",
+      "tags": ["前端逻辑", "下载"],
+      "languageNotes": "通过 Blob URL 和临时 a 标签触发下载",
+      "startLine": 183,
+      "endLine": 192
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:word2html/server.js",
+      "target": "file:word2html/converter.js",
+      "type": "imports",
+      "summary": "server.js 导入 converter.js 的 docxToHtml 函数进行处理"
+    },
+    {
+      "source": "file:word2html/converter.js",
+      "target": "function:word2html/converter.js:docxToHtml",
+      "type": "contains",
+      "summary": "converter.js 定义 docxToHtml 主入口函数"
+    },
+    {
+      "source": "file:word2html/converter.js",
+      "target": "function:word2html/converter.js:convertParagraph",
+      "type": "contains",
+      "summary": "converter.js 定义段落转换核心函数"
+    },
+    {
+      "source": "file:word2html/converter.js",
+      "target": "function:word2html/converter.js:convertTable",
+      "type": "contains",
+      "summary": "converter.js 定义表格转换函数"
+    },
+    {
+      "source": "file:word2html/converter.js",
+      "target": "function:word2html/converter.js:getAllText",
+      "type": "contains",
+      "summary": "converter.js 定义文本提取函数"
+    },
+    {
+      "source": "file:word2html/converter.js",
+      "target": "function:word2html/converter.js:getRunFormatting",
+      "type": "contains",
+      "summary": "converter.js 定义 run 格式解析函数"
+    },
+    {
+      "source": "file:word2html/converter.js",
+      "target": "function:word2html/converter.js:buildCharStyleCache",
+      "type": "contains",
+      "summary": "converter.js 定义字符样式缓存构建函数"
+    },
+    {
+      "source": "file:word2html/converter.js",
+      "target": "function:word2html/converter.js:buildNumMapping",
+      "type": "contains",
+      "summary": "converter.js 定义编号映射构建函数"
+    },
+    {
+      "source": "file:word2html/converter.js",
+      "target": "function:word2html/converter.js:buildStyleIndentCache",
+      "type": "contains",
+      "summary": "converter.js 定义样式缩进缓存构建函数"
+    },
+    {
+      "source": "file:word2html/converter.js",
+      "target": "function:word2html/converter.js:formatNumber",
+      "type": "contains",
+      "summary": "converter.js 定义编号格式化函数"
+    },
+    {
+      "source": "file:word2html/converter.js",
+      "target": "function:word2html/converter.js:buildImageMap",
+      "type": "contains",
+      "summary": "converter.js 定义图片映射构建函数"
+    },
+    {
+      "source": "file:word2html/converter.js",
+      "target": "function:word2html/converter.js:extractImageHtml",
+      "type": "contains",
+      "summary": "converter.js 定义图片 HTML 提取函数"
+    },
+    {
+      "source": "file:word2html/converter.js",
+      "target": "function:word2html/converter.js:getNumInfo",
+      "type": "contains",
+      "summary": "converter.js 定义段落编号信息解析函数"
+    },
+    {
+      "source": "file:word2html/converter.js",
+      "target": "function:word2html/converter.js:getParaAlignment",
+      "type": "contains",
+      "summary": "converter.js 定义对齐方式检测函数"
+    },
+    {
+      "source": "file:word2html/converter.js",
+      "target": "function:word2html/converter.js:getExplicitIndent",
+      "type": "contains",
+      "summary": "converter.js 定义显式缩进检测函数"
+    },
+    {
+      "source": "file:word2html/converter.js",
+      "target": "function:word2html/converter.js:isInsideDel",
+      "type": "contains",
+      "summary": "converter.js 定义修订删除检测函数"
+    },
+    {
+      "source": "file:word2html/converter.js",
+      "target": "function:word2html/converter.js:findChild",
+      "type": "contains",
+      "summary": "converter.js 定义子元素查找工具函数"
+    },
+    {
+      "source": "file:word2html/converter.js",
+      "target": "function:word2html/converter.js:findChildren",
+      "type": "contains",
+      "summary": "converter.js 定义子元素列表查找工具函数"
+    },
+    {
+      "source": "file:word2html/converter.js",
+      "target": "function:word2html/converter.js:findAllDescendants",
+      "type": "contains",
+      "summary": "converter.js 定义后代元素递归查找工具函数"
+    },
+    {
+      "source": "file:word2html/converter.js",
+      "target": "function:word2html/converter.js:getLocalName",
+      "type": "contains",
+      "summary": "converter.js 定义 XML 元素本地名获取函数"
+    },
+    {
+      "source": "file:word2html/converter.js",
+      "target": "function:word2html/converter.js:tag",
+      "type": "contains",
+      "summary": "converter.js 定义标签名包装函数"
+    },
+    {
+      "source": "file:word2html/converter.js",
+      "target": "function:word2html/converter.js:toRoman",
+      "type": "contains",
+      "summary": "converter.js 定义罗马数字转换辅助函数"
+    },
+    {
+      "source": "file:word2html/converter.js",
+      "target": "function:word2html/converter.js:processChildren",
+      "type": "contains",
+      "summary": "converter.js 定义 body 子元素递归处理器"
+    },
+    {
+      "source": "file:word2html/converter.js",
+      "target": "constant:word2html/converter.js:CHINESE_NUMS",
+      "type": "contains",
+      "summary": "converter.js 定义中文数字映射常量"
+    },
+    {
+      "source": "file:word2html/converter.js",
+      "target": "constant:word2html/converter.js:CSS",
+      "type": "contains",
+      "summary": "converter.js 定义 CSS 样式加载常量"
+    },
+    {
+      "source": "file:word2html/converter.js",
+      "target": "constant:word2html/converter.js:NS",
+      "type": "contains",
+      "summary": "converter.js 定义 WordprocessingML 命名空间常量"
+    },
+    {
+      "source": "file:word2html/server.js",
+      "target": "function:word2html/server.js:handleRoot",
+      "type": "contains",
+      "summary": "server.js 定义根路由处理函数"
+    },
+    {
+      "source": "file:word2html/server.js",
+      "target": "function:word2html/server.js:handleUpload",
+      "type": "contains",
+      "summary": "server.js 定义上传处理函数"
+    },
+    {
+      "source": "file:word2html/server.js",
+      "target": "function:word2html/server.js:errorHandler",
+      "type": "contains",
+      "summary": "server.js 定义错误处理中间件"
+    },
+    {
+      "source": "file:word2html/server.js",
+      "target": "function:word2html/server.js:startServer",
+      "type": "contains",
+      "summary": "server.js 定义服务器启动函数"
+    },
+    {
+      "source": "file:word2html/server.js",
+      "target": "constant:word2html/server.js:uploadDir",
+      "type": "contains",
+      "summary": "server.js 定义上传临时目录常量"
+    },
+    {
+      "source": "function:word2html/converter.js:docxToHtml",
+      "target": "function:word2html/converter.js:buildCharStyleCache",
+      "type": "calls",
+      "summary": "docxToHtml 调用 buildCharStyleCache 构建样式缓存"
+    },
+    {
+      "source": "function:word2html/converter.js:docxToHtml",
+      "target": "function:word2html/converter.js:buildStyleIndentCache",
+      "type": "calls",
+      "summary": "docxToHtml 调用 buildStyleIndentCache 构建缩进缓存"
+    },
+    {
+      "source": "function:word2html/converter.js:docxToHtml",
+      "target": "function:word2html/converter.js:buildNumMapping",
+      "type": "calls",
+      "summary": "docxToHtml 调用 buildNumMapping 构建编号映射"
+    },
+    {
+      "source": "function:word2html/converter.js:docxToHtml",
+      "target": "function:word2html/converter.js:buildImageMap",
+      "type": "calls",
+      "summary": "docxToHtml 调用 buildImageMap 提取图片"
+    },
+    {
+      "source": "function:word2html/converter.js:docxToHtml",
+      "target": "function:word2html/converter.js:processChildren",
+      "type": "calls",
+      "summary": "docxToHtml 调用 processChildren 遍历 body 子元素"
+    },
+    {
+      "source": "function:word2html/converter.js:docxToHtml",
+      "target": "function:word2html/converter.js:findChild",
+      "type": "calls",
+      "summary": "docxToHtml 调用 findChild 查找 body 元素"
+    },
+    {
+      "source": "function:word2html/converter.js:processChildren",
+      "target": "function:word2html/converter.js:convertParagraph",
+      "type": "calls",
+      "summary": "processChildren 对段落元素调用 convertParagraph"
+    },
+    {
+      "source": "function:word2html/converter.js:processChildren",
+      "target": "function:word2html/converter.js:convertTable",
+      "type": "calls",
+      "summary": "processChildren 对表格元素调用 convertTable"
+    },
+    {
+      "source": "function:word2html/converter.js:convertParagraph",
+      "target": "function:word2html/converter.js:getAllText",
+      "type": "calls",
+      "summary": "convertParagraph 调用 getAllText 提取段落文本"
+    },
+    {
+      "source": "function:word2html/converter.js:convertParagraph",
+      "target": "function:word2html/converter.js:getParaAlignment",
+      "type": "calls",
+      "summary": "convertParagraph 调用 getParaAlignment 获取对齐方式"
+    },
+    {
+      "source": "function:word2html/converter.js:convertParagraph",
+      "target": "function:word2html/converter.js:getExplicitIndent",
+      "type": "calls",
+      "summary": "convertParagraph 调用 getExplicitIndent 检测显式缩进"
+    },
+    {
+      "source": "function:word2html/converter.js:convertParagraph",
+      "target": "function:word2html/converter.js:getNumInfo",
+      "type": "calls",
+      "summary": "convertParagraph 调用 getNumInfo 获取编号信息"
+    },
+    {
+      "source": "function:word2html/converter.js:convertParagraph",
+      "target": "function:word2html/converter.js:formatNumber",
+      "type": "calls",
+      "summary": "convertParagraph 调用 formatNumber 格式化编号文本"
+    },
+    {
+      "source": "function:word2html/converter.js:convertParagraph",
+      "target": "function:word2html/converter.js:getRunFormatting",
+      "type": "calls",
+      "summary": "convertParagraph 对每个 run 调用 getRunFormatting 检测格式"
+    },
+    {
+      "source": "function:word2html/converter.js:convertParagraph",
+      "target": "function:word2html/converter.js:findAllDescendants",
+      "type": "calls",
+      "summary": "convertParagraph 调用 findAllDescendants 查找所有 run 元素"
+    },
+    {
+      "source": "function:word2html/converter.js:convertParagraph",
+      "target": "function:word2html/converter.js:findChild",
+      "type": "calls",
+      "summary": "convertParagraph 调用 findChild 查找子元素"
+    },
+    {
+      "source": "function:word2html/converter.js:convertParagraph",
+      "target": "function:word2html/converter.js:extractImageHtml",
+      "type": "calls",
+      "summary": "convertParagraph 在发现 drawing 元素时调用 extractImageHtml"
+    },
+    {
+      "source": "function:word2html/converter.js:convertTable",
+      "target": "function:word2html/converter.js:findChildren",
+      "type": "calls",
+      "summary": "convertTable 调用 findChildren 查找行和单元格"
+    },
+    {
+      "source": "function:word2html/converter.js:convertTable",
+      "target": "function:word2html/converter.js:findChild",
+      "type": "calls",
+      "summary": "convertTable 调用 findChild 查找 tcPr 子元素"
+    },
+    {
+      "source": "function:word2html/converter.js:convertTable",
+      "target": "function:word2html/converter.js:findAllDescendants",
+      "type": "calls",
+      "summary": "convertTable 调用 findAllDescendants 查找单元格内所有 run"
+    },
+    {
+      "source": "function:word2html/converter.js:convertTable",
+      "target": "function:word2html/converter.js:getRunFormatting",
+      "type": "calls",
+      "summary": "convertTable 对单元格内每个 run 调用 getRunFormatting"
+    },
+    {
+      "source": "function:word2html/converter.js:convertTable",
+      "target": "function:word2html/converter.js:extractImageHtml",
+      "type": "calls",
+      "summary": "convertTable 在单元格内发现 drawing 时调用 extractImageHtml"
+    },
+    {
+      "source": "function:word2html/converter.js:buildCharStyleCache",
+      "target": "function:word2html/converter.js:findChild",
+      "type": "calls",
+      "summary": "buildCharStyleCache 调用 findChild 查找 rPr 子元素"
+    },
+    {
+      "source": "function:word2html/converter.js:buildNumMapping",
+      "target": "function:word2html/converter.js:findChild",
+      "type": "calls",
+      "summary": "buildNumMapping 调用 findChild 查找 abstractNumId/lvlOverride 等子元素"
+    },
+    {
+      "source": "function:word2html/converter.js:buildNumMapping",
+      "target": "function:word2html/converter.js:findChildren",
+      "type": "calls",
+      "summary": "buildNumMapping 调用 findChildren 查找 lvlOverride 和 lvl 子元素"
+    },
+    {
+      "source": "function:word2html/converter.js:buildStyleIndentCache",
+      "target": "function:word2html/converter.js:findChild",
+      "type": "calls",
+      "summary": "buildStyleIndentCache 调用 findChild 查找 pPr 和 ind 元素"
+    },
+    {
+      "source": "function:word2html/converter.js:getNumInfo",
+      "target": "function:word2html/converter.js:findChild",
+      "type": "calls",
+      "summary": "getNumInfo 调用 findChild 查找 pPr、numPr、numId 等子元素"
+    },
+    {
+      "source": "function:word2html/converter.js:buildImageMap",
+      "target": "function:word2html/converter.js:getLocalName",
+      "type": "calls",
+      "summary": "buildImageMap 调用 getLocalName 判断元素类型"
+    },
+    {
+      "source": "function:word2html/converter.js:extractImageHtml",
+      "target": "function:word2html/converter.js:getLocalName",
+      "type": "calls",
+      "summary": "extractImageHtml 调用 getLocalName 查找 blip 元素"
+    },
+    {
+      "source": "function:word2html/converter.js:getRunFormatting",
+      "target": "function:word2html/converter.js:findChild",
+      "type": "calls",
+      "summary": "getRunFormatting 调用 findChild 查找 rPr 和子元素"
+    },
+    {
+      "source": "function:word2html/converter.js:getParaAlignment",
+      "target": "function:word2html/converter.js:findChild",
+      "type": "calls",
+      "summary": "getParaAlignment 调用 findChild 查找 pPr 和 jc 元素"
+    },
+    {
+      "source": "function:word2html/converter.js:getExplicitIndent",
+      "target": "function:word2html/converter.js:findChild",
+      "type": "calls",
+      "summary": "getExplicitIndent 调用 findChild 查找 pPr 和 ind 元素"
+    },
+    {
+      "source": "function:word2html/converter.js:getAllText",
+      "target": "function:word2html/converter.js:getLocalName",
+      "type": "calls",
+      "summary": "getAllText 调用 getLocalName 判断元素是否 w:t"
+    },
+    {
+      "source": "function:word2html/converter.js:getAllText",
+      "target": "function:word2html/converter.js:isInsideDel",
+      "type": "calls",
+      "summary": "getAllText 调用 isInsideDel 过滤已删除内容"
+    },
+    {
+      "source": "function:word2html/server.js:handleUpload",
+      "target": "function:word2html/converter.js:docxToHtml",
+      "type": "calls",
+      "summary": "handleUpload 调用 docxToHtml 转换 docx 文件为 HTML"
+    },
+    {
+      "source": "file:word2html/testDemo/农商快贷.docx",
+      "target": "file:word2html/testDemo/农商快贷.html",
+      "type": "expectedOutput",
+      "summary": "农商快贷.docx 的转换期望输出 HTML"
+    },
+    {
+      "source": "file:word2html/testDemo/西藏银行.docx",
+      "target": "file:word2html/testDemo/西藏银行.html",
+      "type": "expectedOutput",
+      "summary": "西藏银行.docx 的转换期望输出 HTML"
+    },
+    {
+      "source": "file:word2html/testDemo/农商快贷.html",
+      "target": "file:word2html/converter.js",
+      "type": "validates",
+      "summary": "农商快贷.html 作为测试输出，用于手动验证 converter.js 的转换正确性"
+    },
+    {
+      "source": "file:word2html/testDemo/西藏银行.html",
+      "target": "file:word2html/converter.js",
+      "type": "validates",
+      "summary": "西藏银行.html 作为测试输出，用于手动验证 converter.js 的转换正确性"
+    },
+    {
+      "source": "file:word2html/templates/index.html",
+      "target": "file:word2html/server.js",
+      "type": "servedBy",
+      "summary": "index.html 由 server.js 通过 express.static 和 / 路由提供服务"
+    },
+    {
+      "source": "file:word2html/templates/index.html",
+      "target": "constant:word2html/templates/index.html:handleFile",
+      "type": "contains",
+      "summary": "index.html 定义 handleFile 上传处理函数"
+    },
+    {
+      "source": "file:word2html/templates/index.html",
+      "target": "constant:word2html/templates/index.html:copyHTML",
+      "type": "contains",
+      "summary": "index.html 定义 copyHTML 复制函数"
+    },
+    {
+      "source": "file:word2html/templates/index.html",
+      "target": "constant:word2html/templates/index.html:downloadHTML",
+      "type": "contains",
+      "summary": "index.html 定义 downloadHTML 下载函数"
+    },
+    {
+      "source": "file:.claude/settings.json",
+      "target": "file:.understand-anything/config.json",
+      "type": "relatedTo",
+      "summary": "均为 understand-anything 插件的相关配置文件"
+    },
+    {
+      "source": "file:.understand-anything/.understandignore",
+      "target": "file:.understand-anything/config.json",
+      "type": "relatedTo",
+      "summary": "均为 understand-anything 工具配置"
+    }
+  ]
+}

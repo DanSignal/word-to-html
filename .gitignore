@@ -3,3 +3,5 @@ node_modules/
 github-recovery-codes.txt
 .env
 *.log
+ide-json.txt
+.claude/settings.local.json

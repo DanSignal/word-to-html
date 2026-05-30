@@ -1,0 +1,212 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 3,
+  "filesSkipped": [],
+  "results": [
+    {
+      "path": "CLAUDE.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 188,
+      "nonEmptyLines": 142,
+      "sections": [
+        {
+          "heading": "CLAUDE.md",
+          "level": 1,
+          "line": 5
+        },
+        {
+          "heading": "1. 先想再写代码",
+          "level": 2,
+          "line": 11
+        },
+        {
+          "heading": "2. 简单优先",
+          "level": 2,
+          "line": 21
+        },
+        {
+          "heading": "3. 精准修改",
+          "level": 2,
+          "line": 33
+        },
+        {
+          "heading": "4. 目标驱动执行",
+          "level": 2,
+          "line": 49
+        },
+        {
+          "heading": "安全",
+          "level": 2,
+          "line": 71
+        },
+        {
+          "heading": "代码风格",
+          "level": 2,
+          "line": 77
+        },
+        {
+          "heading": "输出规则（省 token 关键）",
+          "level": 2,
+          "line": 84
+        },
+        {
+          "heading": "工作流",
+          "level": 2,
+          "line": 91
+        },
+        {
+          "heading": "优先级",
+          "level": 2,
+          "line": 98
+        },
+        {
+          "heading": "Word-to-HTML 转换器项目",
+          "level": 1,
+          "line": 102
+        },
+        {
+          "heading": "命令",
+          "level": 2,
+          "line": 106
+        },
+        {
+          "heading": "概述",
+          "level": 2,
+          "line": 116
+        },
+        {
+          "heading": "技术栈",
+          "level": 2,
+          "line": 119
+        },
+        {
+          "heading": "关键文件",
+          "level": 2,
+          "line": 124
+        },
+        {
+          "heading": "转换规则（必须遵守）",
+          "level": 2,
+          "line": 134
+        },
+        {
+          "heading": "文本提取",
+          "level": 3,
+          "line": 136
+        },
+        {
+          "heading": "加粗/下划线检测（按 run 级别）",
+          "level": 3,
+          "line": 140
+        },
+        {
+          "heading": "段落级格式",
+          "level": 3,
+          "line": 146
+        },
+        {
+          "heading": "缩进来源",
+          "level": 3,
+          "line": 156
+        },
+        {
+          "heading": "编号",
+          "level": 3,
+          "line": 162
+        },
+        {
+          "heading": "表格",
+          "level": 3,
+          "line": 169
+        },
+        {
+          "heading": "内联格式标签",
+          "level": 3,
+          "line": 174
+        },
+        {
+          "heading": "CSS 输出",
+          "level": 3,
+          "line": 181
+        },
+        {
+          "heading": "已知限制",
+          "level": 2,
+          "line": 185
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 25
+      }
+    },
+    {
+      "path": "ONBOARDING.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 66,
+      "nonEmptyLines": 46,
+      "sections": [
+        {
+          "heading": "Welcome to DanSignal's Team",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "How We Use Claude",
+          "level": 2,
+          "line": 3
+        },
+        {
+          "heading": "Your Setup Checklist",
+          "level": 2,
+          "line": 24
+        },
+        {
+          "heading": "Codebases",
+          "level": 3,
+          "line": 26
+        },
+        {
+          "heading": "MCP Servers to Activate",
+          "level": 3,
+          "line": 29
+        },
+        {
+          "heading": "Skills to Know About",
+          "level": 3,
+          "line": 32
+        },
+        {
+          "heading": "Team Tips",
+          "level": 2,
+          "line": 38
+        },
+        {
+          "heading": "Get Started",
+          "level": 2,
+          "line": 42
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 8
+      }
+    },
+    {
+      "path": "ide-json.txt",
+      "language": "txt",
+      "fileCategory": "docs",
+      "totalLines": 92,
+      "nonEmptyLines": 79,
+      "metrics": {}
+    }
+  ]
+}

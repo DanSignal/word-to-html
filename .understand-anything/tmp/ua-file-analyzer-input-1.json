@@ -1,0 +1,13 @@
+{
+  "projectRoot": "/Users/caodanyang/ai-code",
+  "batchFiles": [
+    {"path": "CLAUDE.md", "language": "markdown", "sizeLines": 188, "fileCategory": "docs"},
+    {"path": "ONBOARDING.md", "language": "markdown", "sizeLines": 66, "fileCategory": "docs"},
+    {"path": "ide-json.txt", "language": "txt", "sizeLines": 91, "fileCategory": "docs"}
+  ],
+  "batchImportData": {
+    "CLAUDE.md": [],
+    "ONBOARDING.md": [],
+    "ide-json.txt": []
+  }
+}

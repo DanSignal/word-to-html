@@ -101,6 +101,18 @@
 
 # Word-to-HTML 转换器项目
 
+> 所有项目代码在 `word2html/` 子目录下，以下路径均相对于该目录。
+
+## 命令
+
+```bash
+cd word2html
+npm install        # 安装依赖
+npm start          # 启动服务 → http://localhost:5000
+```
+
+没有 lint、test 等脚本。项目目前无自动化测试框架，验证方式为手动上传 `testDemo/` 中的 `.docx` 文件对比输出。
+
 ## 概述
 一个把 `.docx` 文件转成 HTML 的 Web 服务，保留段落样式、内联格式（加粗/下划线）、表格和自动编号。输出遵循 `demo.css` 定义的 CSS class 规范和 `demo.html` 的标签结构。
 
@@ -116,6 +128,7 @@
 | `converter.js` | 核心 docx→HTML 逻辑（所有 XML 解析都在这里） |
 | `templates/index.html` | 前端上传 + 预览页面 |
 | `demo.docx` / `demo.html` / `demo.css` | 参考输入/输出/样式示例 |
+| `testDemo/` | 测试用 `.docx` 文件及对应期望 `.html` 输出，手动验证用 |
 | `package.json` | 依赖（`adm-zip`, `@xmldom/xmldom`, `express`, `multer`） |
 
 ## 转换规则（必须遵守）

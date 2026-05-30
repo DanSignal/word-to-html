@@ -1,0 +1,129 @@
+{
+  "scriptCompleted": true,
+  "files": [
+    {
+      "path": ".claude/settings.json",
+      "language": "json",
+      "sizeLines": 5,
+      "fileCategory": "config"
+    },
+    {
+      "path": ".understand-anything/.understandignore",
+      "language": "unknown",
+      "sizeLines": 19,
+      "fileCategory": "code"
+    },
+    {
+      "path": ".understand-anything/config.json",
+      "language": "json",
+      "sizeLines": 1,
+      "fileCategory": "config"
+    },
+    {
+      "path": "CLAUDE.md",
+      "language": "markdown",
+      "sizeLines": 188,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "ide-json.txt",
+      "language": "txt",
+      "sizeLines": 91,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "ONBOARDING.md",
+      "language": "markdown",
+      "sizeLines": 66,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "word2html/converter.js",
+      "language": "javascript",
+      "sizeLines": 749,
+      "fileCategory": "code"
+    },
+    {
+      "path": "word2html/demo.css",
+      "language": "css",
+      "sizeLines": 67,
+      "fileCategory": "markup"
+    },
+    {
+      "path": "word2html/demo.html",
+      "language": "html",
+      "sizeLines": 400,
+      "fileCategory": "markup"
+    },
+    {
+      "path": "word2html/package.json",
+      "language": "json",
+      "sizeLines": 15,
+      "fileCategory": "config"
+    },
+    {
+      "path": "word2html/README.md",
+      "language": "markdown",
+      "sizeLines": 57,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "word2html/server.js",
+      "language": "javascript",
+      "sizeLines": 59,
+      "fileCategory": "code"
+    },
+    {
+      "path": "word2html/templates/index.html",
+      "language": "html",
+      "sizeLines": 195,
+      "fileCategory": "markup"
+    },
+    {
+      "path": "word2html/testDemo/农商快贷.docx",
+      "language": "docx",
+      "sizeLines": 191,
+      "fileCategory": "code"
+    },
+    {
+      "path": "word2html/testDemo/农商快贷.html",
+      "language": "html",
+      "sizeLines": 310,
+      "fileCategory": "markup"
+    },
+    {
+      "path": "word2html/testDemo/西藏银行.docx",
+      "language": "docx",
+      "sizeLines": 199,
+      "fileCategory": "code"
+    },
+    {
+      "path": "word2html/testDemo/西藏银行.html",
+      "language": "html",
+      "sizeLines": 298,
+      "fileCategory": "markup"
+    }
+  ],
+  "totalFiles": 17,
+  "filteredByIgnore": 0,
+  "estimatedComplexity": "small",
+  "stats": {
+    "filesScanned": 17,
+    "byCategory": {
+      "config": 3,
+      "code": 5,
+      "docs": 4,
+      "markup": 5
+    },
+    "byLanguage": {
+      "json": 3,
+      "unknown": 1,
+      "markdown": 3,
+      "txt": 1,
+      "javascript": 2,
+      "css": 1,
+      "html": 4,
+      "docx": 2
+    }
+  }
+}
