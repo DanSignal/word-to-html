@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>管理后台 - Agent-Creater</title>
+<style>
+  :root {
+    --bg:#f5f6fa; --card:#fff; --primary:#4f6ef7; --primary-light:#eef1ff;
+    --text:#1a1a2e; --text2:#6b7280; --border:#e5e7eb;
+    --success:#10b981; --warn:#f59e0b; --danger:#ef4444; --radius:8px;
+    --sidebar-w:200px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);display:flex;min-height:100vh}
+  /* 侧边栏 */
+  nav{width:var(--sidebar-w);background:var(--card);border-right:1px solid var(--border);padding:20px 0;display:flex;flex-direction:column;flex-shrink:0}
+  nav .logo{padding:0 20px 16px;font-size:15px;font-weight:700;border-bottom:1px solid var(--border);margin-bottom:8px}
+  nav .logo span{color:var(--primary)}
+  nav a{display:flex;align-items:center;gap:8px;padding:10px 20px;font-size:13px;color:var(--text2);text-decoration:none;cursor:pointer;transition:all .15s;border-left:2px solid transparent}
+  nav a:hover,nav a.active{color:var(--primary);background:var(--primary-light);border-left-color:var(--primary)}
+  nav .bottom{margin-top:auto;padding:12px 20px;border-top:1px solid var(--border);font-size:11px;color:var(--text2)}
+  nav .bottom a{display:inline;padding:0;border:none;font-size:11px;color:var(--primary)}
+  /* 主内容 */
+  main{flex:1;padding:20px 24px;overflow-y:auto;min-width:0}
+  main h2{font-size:18px;margin-bottom:4px}
+  main .subtitle{font-size:12px;color:var(--text2);margin-bottom:20px}
+  .toolbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:10px}
+  .toolbar .left{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .btn{padding:8px 16px;border:1px solid var(--border);border-radius:var(--radius);font-size:13px;cursor:pointer;background:var(--card);color:var(--text);transition:all .15s;white-space:nowrap}
+  .btn:hover{background:var(--bg)}
+  .btn.primary{background:var(--primary);color:#fff;border-color:var(--primary)}
+  .btn.primary:hover{background:#3d5bd9}
+  .btn.danger{color:var(--danger);border-color:var(--danger)}
+  .btn.danger:hover{background:var(--danger);color:#fff}
+  .btn.sm{padding:4px 10px;font-size:11px}
+  table{width:100%;border-collapse:collapse;background:var(--card);border-radius:var(--radius);overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+  th,td{padding:10px 14px;font-size:13px;text-align:left;border-bottom:1px solid var(--border)}
+  th{background:var(--bg);font-weight:600;color:var(--text2);font-size:11px;text-transform:uppercase;letter-spacing:.5px}
+  tr:last-child td{border-bottom:none}
+  tr:hover{background:var(--bg)}
+  .badge{padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600}
+  .badge.mock{background:#eef1ff;color:var(--primary)}
+  .badge.http{background:#d1fae5;color:#059669}
+  .badge.mcp{background:#fef3c7;color:#d97706}
+  .tag{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:4px;background:var(--bg);font-size:12px;margin:2px}
+  .tag button{background:none;border:none;cursor:pointer;color:var(--text2);font-size:14px;line-height:1;padding:0}
+  /* 模态 */
+  .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.3);display:none;align-items:center;justify-content:center;z-index:100}
+  .modal-overlay.open{display:flex}
+  .modal{background:var(--card);border-radius:12px;padding:0;width:700px;max-width:95vw;max-height:85vh;display:flex;flex-direction:column;box-shadow:0 10px 40px rgba(0,0,0,.15)}
+  .modal-header{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+  .modal-header h3{font-size:16px}
+  .modal-close{background:none;border:none;font-size:20px;cursor:pointer;color:var(--text2)}
+  .modal-body{padding:20px;overflow-y:auto;flex:1}
+  .modal-footer{padding:14px 20px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:8px}
+  /* 表单 */
+  .form-group{margin-bottom:14px}
+  .form-group label{display:block;font-size:12px;font-weight:600;color:var(--text2);margin-bottom:4px;text-transform:uppercase;letter-spacing:.3px}
+  .form-group input,.form-group select,.form-group textarea{width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:var(--radius);font-size:13px;font-family:inherit;outline:none}
+  .form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--primary)}
+  .form-group textarea{min-height:100px;resize:vertical;font-family:'SF Mono',Monaco,monospace;font-size:12px}
+  .form-row{display:flex;gap:12px}
+  .form-row .form-group{flex:1}
+  .radio-group{display:flex;gap:16px}
+  .radio-group label{display:flex;align-items:center;gap:6px;font-size:13px;cursor:pointer;text-transform:none;font-weight:400;color:var(--text)}
+  /* kv-table */
+  .kv-table{width:100%;border-collapse:collapse;margin-top:4px}
+  .kv-table th{font-size:11px}
+  .kv-table td{padding:6px 8px}
+  .kv-table input{border:1px solid var(--border);border-radius:4px;padding:4px 8px;font-size:12px;width:100%}
+  .kv-table button{padding:2px 6px;font-size:11px}
+  /* 结果区 */
+  .result-box{background:#1a1a2e;color:#10b981;padding:14px 16px;border-radius:var(--radius);font-family:'SF Mono',Monaco,monospace;font-size:12px;white-space:pre-wrap;overflow-x:auto;max-height:240px;overflow-y:auto;margin-top:8px}
+  .result-box.error{color:var(--danger)}
+  .elapsed{font-size:11px;color:var(--text2);margin-top:4px}
+  /* toggle */
+  .toggle-group{display:flex;align-items:center;gap:6px}
+  .toggle-group a{font-size:11px;color:var(--primary);cursor:pointer}
+  /* section */
+  .section{display:none}
+  .section.active{display:block}
+  .hint{font-size:11px;color:var(--text2);margin-top:4px}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">⚡ <span>Agent-Creater</span></div>
+  <a class="active" data-tab="tools">🔧 工具注册表</a>
+  <a data-tab="capabilities">📋 能力声明</a>
+  <a data-tab="prompts">💬 Prompt 配置</a>
+  <a data-tab="logs">📜 执行日志</a>
+  <a data-tab="settings">⚙️ 系统设置</a>
+  <div class="bottom">v1.0 · <a href="/">← 返回对话</a></div>
+</nav>
+
+<main>
+
+<!-- ═══ 工具注册表 ═══ -->
+<section class="section active" id="sec-tools">
+  <h2>🔧 工具注册表</h2>
+  <p class="subtitle">管理 Agent 可调用的工具及其参数定义（MCP Schema）</p>
+  <div class="toolbar">
+    <div class="left"><button class="btn primary" onclick="openToolModal()">+ 新增工具</button>
+    <button class="btn" onclick="loadTools()">🔄 刷新</button></div>
+    <span class="hint" id="toolCount"></span>
+  </div>
+  <table><thead><tr><th>名称</th><th>类型</th><th>描述</th><th>参数数</th><th>操作</th></tr></thead>
+  <tbody id="toolTable"></tbody></table>
+</section>
+
+<!-- ═══ 能力声明 ═══ -->
+<section class="section" id="sec-capabilities">
+  <h2>📋 能力声明</h2>
+  <p class="subtitle">这些信息注入到意图分析 Prompt，帮助 LLM 判断需求可行性</p>
+  <div class="form-group"><label>系统支持的能力</label><div id="capSupportedTags" style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px"></div>
+    <div style="display:flex;gap:8px"><input id="capSupportedInput" placeholder="添加能力描述..." onkeydown="if(event.key==='Enter')addCaps('supported')"><button class="btn sm" onclick="addCaps('supported')">添加</button></div>
+  </div>
+  <div class="form-group"><label>明确不支持</label><div id="capUnsupportedTags" style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px"></div>
+    <div style="display:flex;gap:8px"><input id="capUnsupportedInput" placeholder="添加限制说明..." onkeydown="if(event.key==='Enter')addCaps('unsupported')"><button class="btn sm" onclick="addCaps('unsupported')">添加</button></div>
+  </div>
+  <div class="form-row">
+    <div class="form-group"><label>最大并行任务数</label><input type="number" id="capMaxParallel" min="1" max="20"></div>
+    <div class="form-group"><label>总超时(毫秒)</label><input type="number" id="capTimeout" min="1000"></div>
+    <div class="form-group"><label>最大DAG层级</label><input type="number" id="capMaxDepth" min="1" max="10"></div>
+  </div>
+  <button class="btn primary" onclick="saveCapabilities()">💾 保存</button>
+</section>
+
+<!-- ═══ Prompt 配置 ═══ -->
+<section class="section" id="sec-prompts">
+  <h2>💬 Prompt 配置</h2>
+  <p class="subtitle">编辑各节点的 System Prompt，支持 {{变量}} 占位符</p>
+  <div class="form-group" style="max-width:300px"><label>选择节点</label><select id="promptNode" onchange="switchPromptNode()">
+    <option value="analyzeIntent">analyzeIntent — 意图分析</option>
+    <option value="decomposeWithDeps">decomposeWithDeps — 拆解子任务</option>
+    <option value="aggregateAndOutput">aggregateAndOutput — 聚合输出</option>
+  </select></div>
+  <div class="form-group"><label>可用变量</label><span class="hint" id="promptVars"></span></div>
+  <div class="form-group"><label>System Prompt</label>
+    <textarea id="promptEditor" rows="14" style="font-size:12px;font-family:'SF Mono',Monaco,monospace"></textarea></div>
+  <button class="btn primary" onclick="savePrompts()">💾 保存</button>
+  <button class="btn" onclick="loadPrompts()">↺ 恢复</button>
+</section>
+
+<!-- ═══ 执行日志 ═══ -->
+<section class="section" id="sec-logs">
+  <h2>📜 执行日志</h2>
+  <p class="subtitle">查看历史对话和任务执行记录</p>
+  <div class="toolbar"><div class="left"><button class="btn" onclick="loadLogs()">🔄 刷新</button>
+    <button class="btn danger sm" onclick="clearLogs()">🗑 清空日志</button></div></div>
+  <div id="logEntries"></div>
+</section>
+
+<!-- ═══ 系统设置 ═══ -->
+<section class="section" id="sec-settings">
+  <h2>⚙️ 系统设置</h2>
+  <p class="subtitle">LLM 连接参数和系统全局配置</p>
+  <div class="form-row">
+    <div class="form-group"><label>API Key</label><input id="sApiKey" type="password"></div>
+    <div class="form-group"><label>Base URL</label><input id="sBaseUrl"></div>
+  </div>
+  <div class="form-row">
+    <div class="form-group"><label>Model</label><input id="sModel"></div>
+    <div class="form-group"><label>Temperature</label><input id="sTemp" type="number" step="0.1" min="0" max="2"></div>
+  </div>
+  <div class="form-row">
+    <div class="form-group"><label>日志保留天数</label><input id="sLogRetention" type="number" min="1" max="365"></div>
+  </div>
+  <button class="btn primary" onclick="saveSettings()">💾 保存</button>
+</section>
+
+</main>
+
+<!-- ═══ 工具编辑模态 ═══ -->
+<div class="modal-overlay" id="toolModal">
+  <div class="modal">
+    <div class="modal-header"><h3 id="toolModalTitle">新增工具</h3><button class="modal-close" onclick="closeToolModal()">✕</button></div>
+    <div class="modal-body">
+      <input type="hidden" id="tEditName">
+      <div class="form-row">
+        <div class="form-group"><label>工具名称 *</label><input id="tName" placeholder="英文标识符，如 weather_query"></div>
+        <div class="form-group"><label>显示名称</label><input id="tDisplayName" placeholder="中文名称，可选"></div>
+      </div>
+      <div class="form-group"><label>描述 *</label><textarea id="tDesc" placeholder="LLM 据此判断何时调用此工具，越详细越好" rows="2" style="min-height:50px"></textarea>
+      <div class="hint">例如："查询指定城市的实时天气信息，返回温度、天气状况和湿度"</div></div>
+      <div class="form-row">
+        <div class="form-group"><label>工具类型 *</label>
+          <div class="radio-group">
+            <label><input type="radio" name="tType" value="mock" checked onchange="toggleHttpConfig()"> Mock（本地模拟）</label>
+            <label><input type="radio" name="tType" value="http" onchange="toggleHttpConfig()"> HTTP（调用远程服务）</label>
+          </div>
+        </div>
+        <div class="form-group" id="tMockGroup"><label>Mock 处理器</label><input id="tMockHandler" placeholder="如 webSearch"></div>
+      </div>
+      <!-- HTTP 配置区 -->
+      <div id="tHttpConfig" style="display:none">
+        <div class="form-row">
+          <div class="form-group"><label>HTTP 方法</label><select id="tHttpMethod"><option>POST</option><option>GET</option><option>PUT</option><option>DELETE</option></select></div>
+          <div class="form-group"><label>超时(毫秒)</label><input type="number" id="tTimeout" value="10000"></div>
+          <div class="form-group"><label>重试次数</label><input type="number" id="tRetries" value="2" min="0"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>服务地址 *</label><input id="tBaseUrl" placeholder="http://service-name:port"></div>
+          <div class="form-group"><label>请求路径</label><input id="tPath" placeholder="/api/endpoint"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>参数映射方式</label><select id="tBodyMapping"><option value="json">JSON Body</option><option value="query">Query String</option><option value="urlPath">URL Path ({{param}})</option></select></div>
+          <div class="form-group"><label>结果提取(JSONPath)</label><input id="tResultPath" placeholder="$.data.result，留空返回全部"></div>
+        </div>
+        <div class="form-group"><label>请求头 (JSON)</label><textarea id="tHeaders" rows="2" style="min-height:40px;font-size:12px">{}</textarea></div>
+        <div class="form-group"><label>固定参数 (JSON，每次请求都带)</label><textarea id="tFixedParams" rows="2" style="min-height:40px;font-size:12px">{}</textarea></div>
+      </div>
+      <!-- 参数定义 -->
+      <div class="form-group"><label>参数定义 (JSON Schema)</label>
+        <div class="toggle-group" style="margin-bottom:4px"><span class="hint">可视化编辑 / </span><a onclick="toggleParamMode()">切换到 JSON 编辑</a></div>
+        <div id="paramVisual">
+          <table class="kv-table"><thead><tr><th>参数名</th><th>类型</th><th>描述</th><th>必填</th><th></th></tr></thead><tbody id="paramTable"></tbody></table>
+          <button class="btn sm" onclick="addParamRow()" style="margin-top:6px">+ 添加参数</button>
+        </div>
+        <textarea id="paramJSON" rows="6" style="display:none;font-family:'SF Mono',Monaco,monospace;font-size:12px">{}</textarea>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn" id="tTestBtn" onclick="testTool(true)">🔄 测试调用</button>
+      <button class="btn" onclick="closeToolModal()">取消</button>
+      <button class="btn primary" onclick="saveTool()">💾 保存</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ 测试结果模态 ═══ -->
+<div class="modal-overlay" id="testModal">
+  <div class="modal" style="width:600px">
+    <div class="modal-header"><h3>🔄 测试调用</h3><button class="modal-close" onclick="closeTestModal()">✕</button></div>
+    <div class="modal-body">
+      <div class="form-group"><label>输入参数 (JSON)</label><textarea id="testArgs" rows="3" style="font-size:12px">{}</textarea></div>
+      <button class="btn primary" onclick="testTool(false)">▶ 执行测试</button>
+      <div id="testResult" style="display:none">
+        <div class="result-box" id="testResultBody"></div>
+        <div class="elapsed" id="testElapsed"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ═══ 导航 ═══
+document.querySelectorAll("nav a[data-tab]").forEach(a=>{
+  a.addEventListener("click",()=>{
+    document.querySelectorAll("nav a").forEach(x=>x.classList.remove("active"));
+    a.classList.add("active");
+    document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
+    document.getElementById("sec-"+a.dataset.tab).classList.add("active");
+    if(a.dataset.tab==="tools")loadTools();
+    if(a.dataset.tab==="capabilities")loadCapabilities();
+    if(a.dataset.tab==="prompts")loadPrompts();
+    if(a.dataset.tab==="logs")loadLogs();
+    if(a.dataset.tab==="settings")loadSettings();
+  });
+});
+
+// ═══ 工具管理 ═══
+let allTools=[];
+async function loadTools(){
+  try{const r=await fetch("/api/tools");const d=await r.json();allTools=d.tools||[];renderToolTable()}catch(e){alert("加载失败: "+e.message)}
+}
+function renderToolTable(){
+  const tb=document.getElementById("toolTable");
+  document.getElementById("toolCount").textContent=`共 ${allTools.length} 个工具`;
+  tb.innerHTML=allTools.map(t=>`
+    <tr>
+      <td><strong>${esc(t.name)}</strong>${t.displayName?`<br><span style="font-size:11px;color:var(--text2)">${esc(t.displayName)}</span>`:""}</td>
+      <td><span class="badge ${t.type}">${t.type}</span></td>
+      <td style="max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(t.description||"")}</td>
+      <td>${Object.keys(t.inputSchema?.properties||{}).length}</td>
+      <td>
+        <button class="btn sm" onclick="editTool('${esc(t.name)}')">编辑</button>
+        <button class="btn sm" onclick="quickTest('${esc(t.name)}')">测试</button>
+        <button class="btn sm danger" onclick="deleteTool('${esc(t.name)}')">删除</button>
+      </td>
+    </tr>`).join("");
+}
+window.editTool=async function(name){
+  const t=allTools.find(x=>x.name===name);if(!t)return;
+  document.getElementById("toolModalTitle").textContent="编辑工具: "+name;
+  document.getElementById("tEditName").value=name;
+  document.getElementById("tName").value=t.name;
+  document.getElementById("tName").disabled=true;
+  document.getElementById("tDisplayName").value=t.displayName||"";
+  document.getElementById("tDesc").value=t.description||"";
+  document.querySelector("input[name=tType][value="+(t.type||"mock")+"]").checked=true;
+  document.getElementById("tMockHandler").value=t.mockHandler||"";
+  document.getElementById("tMockGroup").style.display=t.type==="mock"?"block":"none";
+  document.getElementById("tHttpConfig").style.display=t.type==="http"?"block":"none";
+  if(t.http){
+    document.getElementById("tHttpMethod").value=t.http.method||"POST";
+    document.getElementById("tTimeout").value=t.http.timeout||10000;
+    document.getElementById("tRetries").value=t.http.retries||2;
+    document.getElementById("tBaseUrl").value=t.http.baseUrl||"";
+    document.getElementById("tPath").value=t.http.path||"";
+    document.getElementById("tBodyMapping").value=t.http.bodyMapping||"json";
+    document.getElementById("tResultPath").value=t.http.resultPath||"";
+    document.getElementById("tHeaders").value=JSON.stringify(t.http.headers||{});
+    document.getElementById("tFixedParams").value=JSON.stringify(t.http.fixedParams||{});
+  }
+  loadParamsToVisual(t.inputSchema);
+  document.getElementById("toolModal").classList.add("open");
+}
+async function saveTool(){
+  const editing=document.getElementById("tEditName").value;
+  const tool=collectToolForm();
+  if(!tool.name||!tool.description)return alert("名称和描述为必填");
+  try{
+    let r;
+    if(editing){r=await fetch("/api/tools/"+encodeURIComponent(editing),{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(tool)})}
+    else{r=await fetch("/api/tools",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(tool)})}
+    if(!r.ok){const e=await r.json();throw new Error(e.error)}
+    closeToolModal();loadTools();
+  }catch(e){alert("保存失败: "+e.message)}
+}
+async function deleteTool(name){if(confirm("确认删除工具 "+name+"？")){await fetch("/api/tools/"+encodeURIComponent(name),{method:"DELETE"});loadTools()}}
+function collectToolForm(){
+  const type=document.querySelector("input[name=tType]:checked").value;
+  const http=type==="http"?{
+    method:document.getElementById("tHttpMethod").value,
+    timeout:parseInt(document.getElementById("tTimeout").value)||10000,
+    retries:parseInt(document.getElementById("tRetries").value)||2,
+    baseUrl:document.getElementById("tBaseUrl").value,
+    path:document.getElementById("tPath").value,
+    bodyMapping:document.getElementById("tBodyMapping").value,
+    resultPath:document.getElementById("tResultPath").value,
+    headers:safeJSON(document.getElementById("tHeaders").value,{}),
+    fixedParams:safeJSON(document.getElementById("tFixedParams").value,{}),
+  }:null;
+  return {
+    name:document.getElementById("tName").value.trim(),
+    displayName:document.getElementById("tDisplayName").value.trim(),
+    description:document.getElementById("tDesc").value.trim(),
+    type,
+    mockHandler:type==="mock"?document.getElementById("tMockHandler").value.trim():"",
+    inputSchema:collectParamsFromVisual(),
+    http,
+  };
+}
+function toggleHttpConfig(){
+  const type=document.querySelector("input[name=tType]:checked").value;
+  document.getElementById("tMockGroup").style.display=type==="mock"?"block":"none";
+  document.getElementById("tHttpConfig").style.display=type==="http"?"block":"none";
+}
+function openToolModal(){
+  document.getElementById("toolModalTitle").textContent="新增工具";
+  document.getElementById("tEditName").value="";
+  document.getElementById("tName").disabled=false;
+  document.getElementById("tName").value="";
+  document.getElementById("tDisplayName").value="";
+  document.getElementById("tDesc").value="";
+  document.querySelector("input[name=tType][value=mock]").checked=true;
+  document.getElementById("tMockHandler").value="";
+  document.getElementById("tMockGroup").style.display="block";
+  document.getElementById("tHttpConfig").style.display="none";
+  document.getElementById("tHeaders").value="{}";
+  document.getElementById("tFixedParams").value="{}";
+  loadParamsToVisual({type:"object",properties:{},required:[]});
+  document.getElementById("toolModal").classList.add("open");
+}
+function closeToolModal(){document.getElementById("toolModal").classList.remove("open")}
+
+// ═══ 参数可视化编辑 ═══
+let paramRows=[];
+function loadParamsToVisual(schema){paramRows=Object.entries(schema?.properties||{}).map(([k,v])=>({name:k,type:v.type||"string",desc:v.description||"",required:(schema.required||[]).includes(k)}));renderParamRows()}
+function collectParamsFromVisual(){
+  const properties={};const required=[];
+  for(const r of paramRows){properties[r.name]={type:r.type,description:r.desc};if(r.required)required.push(r.name)}
+  return {type:"object",properties,required};
+}
+function addParamRow(){paramRows.push({name:"",type:"string",desc:"",required:false});renderParamRows()}
+function renderParamRows(){
+  document.getElementById("paramTable").innerHTML=paramRows.map((r,i)=>`
+    <tr>
+      <td><input value="${esc(r.name)}" onchange="paramRows[${i}].name=this.value"></td>
+      <td><select onchange="paramRows[${i}].type=this.value"><option ${r.type==="string"?"selected":""}>string</option><option ${r.type==="number"?"selected":""}>number</option><option ${r.type==="boolean"?"selected":""}>boolean</option><option ${r.type==="object"?"selected":""}>object</option><option ${r.type==="array"?"selected":""}>array</option></select></td>
+      <td><input value="${esc(r.desc)}" onchange="paramRows[${i}].desc=this.value"></td>
+      <td><input type="checkbox" ${r.required?"checked":""} onchange="paramRows[${i}].required=this.checked"></td>
+      <td><button class="btn sm danger" onclick="paramRows.splice(${i},1);renderParamRows()">✕</button></td>
+    </tr>`).join("");
+}
+function toggleParamMode(){
+  const vis=document.getElementById("paramVisual");const raw=document.getElementById("paramJSON");
+  if(vis.style.display!=="none"){raw.value=JSON.stringify(collectParamsFromVisual(),null,2);vis.style.display="none";raw.style.display="block"}
+  else{try{loadParamsToVisual(JSON.parse(raw.value))}catch(e){alert("JSON 格式错误")}vis.style.display="block";raw.style.display="none"}
+}
+
+// ═══ 测试调用 ═══
+let testToolName="";
+window.quickTest=function(name){testToolName=name;document.getElementById("testArgs").value="{}";document.getElementById("testResult").style.display="none";document.getElementById("testModal").classList.add("open")}
+async function testTool(fromForm){
+  if(fromForm){
+    const tool=collectToolForm();testToolName=tool.name;
+    document.getElementById("testArgs").value="{}";
+    document.getElementById("testResult").style.display="none";
+    document.getElementById("testModal").classList.add("open");return;
+  }
+  let args;
+  try{args=JSON.parse(document.getElementById("testArgs").value)}catch{return alert("参数 JSON 格式错误")}
+  try{
+    const r=await fetch("/api/tools/"+encodeURIComponent(testToolName)+"/test",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({args})});
+    const d=await r.json();
+    document.getElementById("testResult").style.display="block";
+    const box=document.getElementById("testResultBody");
+    if(d.error){box.className="result-box error";box.textContent=d.error}else{box.className="result-box";box.textContent=typeof d.result==="string"?d.result:JSON.stringify(d.result,null,2)}
+    document.getElementById("testElapsed").textContent=`耗时: ${d.elapsedMs}ms`;
+  }catch(e){document.getElementById("testResult").style.display="block";document.getElementById("testResultBody").className="result-box error";document.getElementById("testResultBody").textContent=e.message}
+}
+function closeTestModal(){document.getElementById("testModal").classList.remove("open")}
+
+// ═══ 能力声明 ═══
+let capsData={supported:[],unsupported:[],constraints:{}};
+async function loadCapabilities(){try{const r=await fetch("/api/capabilities");capsData=await r.json();renderCaps()}catch(e){alert("加载失败: "+e.message)}}
+function renderCaps(){
+  renderTags("capSupportedTags",capsData.supported,"supported");
+  renderTags("capUnsupportedTags",capsData.unsupported,"unsupported");
+  document.getElementById("capMaxParallel").value=capsData.constraints.maxParallelTasks||4;
+  document.getElementById("capTimeout").value=capsData.constraints.totalTimeoutMs||60000;
+  document.getElementById("capMaxDepth").value=capsData.constraints.maxDAGDepth||5;
+}
+function renderTags(containerId,arr,key){
+  document.getElementById(containerId).innerHTML=arr.map((s,i)=>`<span class="tag">${esc(s)}<button onclick="capsData.${key}.splice(${i},1);renderTags('${containerId}',capsData.${key},'${key}')">×</button></span>`).join("");
+}
+function addCaps(key){
+  const input=document.getElementById(key==="supported"?"capSupportedInput":"capUnsupportedInput");
+  const val=input.value.trim();if(!val)return;
+  capsData[key].push(val);input.value="";
+  renderTags(key==="supported"?"capSupportedTags":"capUnsupportedTags",capsData[key],key);
+}
+async function saveCapabilities(){
+  capsData.constraints={maxParallelTasks:parseInt(document.getElementById("capMaxParallel").value)||4,totalTimeoutMs:parseInt(document.getElementById("capTimeout").value)||60000,maxDAGDepth:parseInt(document.getElementById("capMaxDepth").value)||5};
+  try{await fetch("/api/capabilities",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(capsData)});alert("已保存")}catch(e){alert("保存失败: "+e.message)}
+}
+
+// ═══ Prompt 配置 ═══
+let promptsData={};
+const promptVarsMap={analyzeIntent:"{{capabilities}} {{tools}}",decomposeWithDeps:"{{tools}} {{analysis}} {{constraints}} {{maxDAGDepth}}",aggregateAndOutput:"{{userInput}} {{analysis}} {{results}}"};
+async function loadPrompts(){try{const r=await fetch("/api/prompts");promptsData=await r.json();switchPromptNode()}catch(e){alert("加载失败: "+e.message)}}
+function switchPromptNode(){
+  const node=document.getElementById("promptNode").value;
+  document.getElementById("promptVars").textContent="变量: "+promptVarsMap[node];
+  document.getElementById("promptEditor").value=promptsData[node]?.system||"";
+}
+async function savePrompts(){
+  const node=document.getElementById("promptNode").value;
+  if(!promptsData[node])promptsData[node]={system:""};
+  promptsData[node].system=document.getElementById("promptEditor").value;
+  try{await fetch("/api/prompts",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(promptsData)});alert("已保存")}catch(e){alert("保存失败: "+e.message)}
+}
+
+// ═══ 日志 ═══
+async function loadLogs(){try{const r=await fetch("/api/logs?limit=30");const d=await r.json();renderLogs(d.entries||[])}catch(e){document.getElementById("logEntries").innerHTML="<p style='color:var(--text2)'>加载失败: "+e.message+"</p>"}}
+function renderLogs(entries){
+  if(!entries.length){document.getElementById("logEntries").innerHTML="<p style='color:var(--text2);padding:20px'>暂无日志</p>";return}
+  document.getElementById("logEntries").innerHTML=entries.map((e,i)=>`
+    <div style="background:var(--card);border-radius:var(--radius);padding:14px 16px;margin-bottom:8px;box-shadow:0 1px 3px rgba(0,0,0,.05)">
+      <div style="display:flex;justify-content:space-between;align-items:center;cursor:pointer" onclick="this.nextElementSibling.style.display=this.nextElementSibling.style.display==='none'?'block':'none'">
+        <div><span style="font-size:11px;color:var(--text2)">${esc(e.time||"")}</span> <span style="font-size:12px;font-weight:600">${esc(e.userInput||"")}</span></div>
+        <span style="font-size:11px;color:${e.status==='success'?'var(--success)':e.status==='clarify'?'var(--warn)':'var(--danger)'}">${e.status==="success"?"✅":e.status==="clarify"?"❓":"❌"} ${e.elapsedMs||0}ms</span>
+      </div>
+      <div style="display:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--border);font-size:12px;color:var(--text2);white-space:pre-wrap">${esc(e.detail||"")}</div>
+    </div>`).join("");
+}
+async function clearLogs(){if(confirm("确认清空所有日志？")){await fetch("/api/logs",{method:"DELETE"});loadLogs()}}
+
+// ═══ 设置 ═══
+async function loadSettings(){try{const r=await fetch("/api/settings");const d=await r.json();document.getElementById("sApiKey").value=d.llm?.apiKey||"";document.getElementById("sBaseUrl").value=d.llm?.baseUrl||"";document.getElementById("sModel").value=d.llm?.model||"";document.getElementById("sTemp").value=d.llm?.temperature??0.3;document.getElementById("sLogRetention").value=d.logs?.retentionDays||7}catch(e){alert("加载失败: "+e.message)}}
+async function saveSettings(){
+  const data={llm:{apiKey:document.getElementById("sApiKey").value,baseUrl:document.getElementById("sBaseUrl").value,model:document.getElementById("sModel").value,temperature:parseFloat(document.getElementById("sTemp").value)||0.3},logs:{retentionDays:parseInt(document.getElementById("sLogRetention").value)||7}};
+  try{await fetch("/api/settings",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});alert("已保存（LLM 配置需重启服务生效）")}catch(e){alert("保存失败: "+e.message)}
+}
+
+// ═══ 工具函数 ═══
+function esc(s){const d={"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"};return String(s||"").replace(/[&<>"']/g,c=>d[c])}
+function safeJSON(raw,fallback){try{return JSON.parse(raw)}catch{return fallback}}
+
+// 初始加载
+loadTools();
+// 点击模态背景关闭
+document.getElementById("toolModal").addEventListener("click",function(e){if(e.target===this)closeToolModal()});
+document.getElementById("testModal").addEventListener("click",function(e){if(e.target===this)closeTestModal()});
+</script>
+</body>
+</html>

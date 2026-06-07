@@ -1,0 +1,18 @@
+{
+  "supported": [
+    "互联网信息搜索",
+    "网页内容抓取与解析",
+    "城市实时天气查询"
+  ],
+  "unsupported": [
+    "实时股价 / 金融交易数据",
+    "个人隐私信息查询",
+    "文件上传 / 图像识别 / 音视频处理",
+    "发送邮件或消息通知"
+  ],
+  "constraints": {
+    "maxParallelTasks": 4,
+    "totalTimeoutMs": 60000,
+    "maxDAGDepth": 5
+  }
+}

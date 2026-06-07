@@ -1,0 +1,13 @@
+{
+  "name": "math-service",
+  "version": "1.0.0",
+  "description": "基础数学运算服务：加减法 REST API + MCP 桥接",
+  "scripts": {
+    "start": "node server.js",
+    "mcp": "node mcp-bridge.js"
+  },
+  "dependencies": {
+    "express": "^4.21.0",
+    "@modelcontextprotocol/sdk": "^1.0.0"
+  }
+}

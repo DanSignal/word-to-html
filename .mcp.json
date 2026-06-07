@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "math-service": {
+      "command": "node",
+      "args": ["/Users/caodanyang/ai-code/math-service/mcp-bridge.js"],
+      "env": {
+        "MATH_API_URL": "http://localhost:3456"
+      }
+    },
+    "delivery-service": {
+      "command": "node",
+      "args": ["/Users/caodanyang/ai-code/delivery-service/mcp-bridge.js"],
+      "env": {
+        "DELIVERY_API_URL": "http://localhost:3457"
+      }
+    }
+  }
+}

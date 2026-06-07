@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "delivery-service": {
+      "command": "node",
+      "args": ["/Users/caodanyang/ai-code/delivery-service/mcp-bridge.js"],
+      "env": {
+        "DELIVERY_API_URL": "http://localhost:3457"
+      }
+    }
+  }
+}

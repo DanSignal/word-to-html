@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agent-Creater</title>
+<style>
+  :root {
+    --bg: #f5f6fa; --card: #fff; --primary: #4f6ef7; --primary-light: #eef1ff;
+    --text: #1a1a2e; --text2: #6b7280; --border: #e5e7eb;
+    --bubble-user: #4f6ef7; --bubble-bot: #f3f4f6;
+    --success: #10b981; --warn: #f59e0b; --danger: #ef4444; --radius: 12px;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg); height:100vh; display:flex; color: var(--text);
+  }
+  /* ── 左侧：对话区 ── */
+  .chat-panel {
+    flex:1 1 60%; display:flex; flex-direction:column; min-width:0;
+    border-right:1px solid var(--border);
+  }
+  .chat-header {
+    padding:16px 20px; background:var(--card); border-bottom:1px solid var(--border);
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .chat-header h2 { font-size:16px; font-weight:600; display:flex; align-items:center; gap:8px; }
+  .chat-header .dot { width:8px; height:8px; border-radius:50%; background:var(--success); }
+  .btn-reset {
+    padding:6px 14px; border:1px solid var(--border); border-radius:6px;
+    background:var(--card); color:var(--text2); font-size:13px; cursor:pointer; transition:all .15s;
+  }
+  .btn-reset:hover { background:var(--bg); color:var(--text); }
+  .messages { flex:1; overflow-y:auto; padding:20px; display:flex; flex-direction:column; gap:14px; }
+  .msg { max-width:82%; animation:fadeIn .25s ease; }
+  @keyframes fadeIn { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:translateY(0); } }
+  .msg.user { align-self:flex-end; }
+  .msg.bot  { align-self:flex-start; }
+  .msg .bubble {
+    padding:12px 16px; border-radius:var(--radius); font-size:14px;
+    line-height:1.6; word-break:break-word; white-space:pre-wrap;
+  }
+  .msg.user .bubble { background:var(--bubble-user); color:#fff; border-bottom-right-radius:4px; }
+  .msg.bot .bubble  { background:var(--bubble-bot);  color:var(--text); border-bottom-left-radius:4px; }
+  .msg .label { font-size:11px; color:var(--text2); margin-bottom:4px; padding:0 4px; }
+  .msg.user .label { text-align:right; }
+  .msg.clarify .bubble { border-left:3px solid var(--warn); }
+
+  /* 进度状态栏 */
+  .status-bar {
+    padding:10px 20px; font-size:12px; color:var(--primary); background:var(--primary-light);
+    border-top:1px solid var(--border); display:none; align-items:center; gap:8px;
+  }
+  .status-bar.active { display:flex; }
+  .status-spinner {
+    width:14px; height:14px; border:2px solid var(--border); border-top-color:var(--primary);
+    border-radius:50%; animation:spin .6s linear infinite;
+  }
+  @keyframes spin { to { transform:rotate(360deg); } }
+
+  .typing { display:flex; gap:4px; padding:6px 0; }
+  .typing span { width:7px; height:7px; border-radius:50%; background:var(--text2); animation:bounce 1.2s infinite; }
+  .typing span:nth-child(2) { animation-delay:.15s; }
+  .typing span:nth-child(3) { animation-delay:.3s; }
+  @keyframes bounce { 0%,60%,100% { transform:translateY(0); } 30% { transform:translateY(-8px); } }
+
+  .chat-input-wrap {
+    padding:14px 20px; background:var(--card); border-top:1px solid var(--border);
+    display:flex; gap:10px;
+  }
+  .chat-input-wrap input {
+    flex:1; padding:11px 16px; border:1px solid var(--border); border-radius:24px;
+    font-size:14px; outline:none; transition:border .15s;
+  }
+  .chat-input-wrap input:focus { border-color:var(--primary); }
+  .chat-input-wrap button {
+    width:42px; height:42px; border:none; border-radius:50%; background:var(--primary);
+    color:#fff; font-size:18px; cursor:pointer; display:flex; align-items:center;
+    justify-content:center; transition:background .15s; flex-shrink:0;
+  }
+  .chat-input-wrap button:hover { background:#3d5bd9; }
+  .chat-input-wrap button:disabled { background:#c7cdd8; cursor:not-allowed; }
+
+  /* ── 右侧：DAG 面板 ── */
+  .dag-panel {
+    flex:0 0 400px; width:400px; display:flex; flex-direction:column;
+    background:var(--card); overflow-y:auto;
+  }
+  .dag-header {
+    padding:16px 20px; border-bottom:1px solid var(--border);
+    font-size:14px; font-weight:600; color:var(--text2); text-transform:uppercase; letter-spacing:.5px;
+  }
+  .dag-empty {
+    flex:1; display:flex; align-items:center; justify-content:center;
+    color:var(--text2); font-size:13px; padding:40px; text-align:center; line-height:1.6;
+  }
+  .dag-content { padding:16px; display:flex; flex-direction:column; gap:12px; }
+
+  /* 层级标签 */
+  .level-label {
+    font-size:11px; color:var(--text2); text-transform:uppercase; letter-spacing:1px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .level-label::after { content:""; flex:1; height:1px; background:var(--border); }
+  .dep-arrow {
+    display:flex; align-items:center; justify-content:center;
+    color:var(--text2); font-size:12px; margin:0 0 0 20px;
+  }
+
+  /* 任务卡片 */
+  .task-card {
+    background:var(--bg); border-radius:var(--radius); padding:14px 16px;
+    border:1px solid var(--border); position:relative; transition:all .3s;
+  }
+  .task-card .task-status {
+    position:absolute; top:-8px; right:12px; font-size:10px; padding:2px 8px;
+    border-radius:10px; font-weight:600; text-transform:uppercase;
+  }
+  .task-card .task-id {
+    position:absolute; top:-10px; left:12px; background:var(--primary); color:#fff;
+    width:22px; height:22px; border-radius:50%; font-size:11px; font-weight:600;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .task-card .task-tool {
+    font-size:11px; color:var(--primary); font-weight:600; text-transform:uppercase;
+    letter-spacing:.5px; margin-bottom:4px; margin-top:2px;
+  }
+  .task-card .task-desc { font-size:13px; color:var(--text); line-height:1.5; }
+  .task-card .task-deps { margin-top:6px; font-size:11px; color:var(--warn); }
+  .task-card .task-result {
+    margin-top:8px; padding-top:8px; border-top:1px dashed var(--border);
+    font-size:12px; color:var(--text2); line-height:1.5; max-height:80px; overflow-y:auto;
+    word-break:break-all;
+  }
+
+  /* 状态样式 */
+  .task-card.pending  { opacity:.6; }
+  .task-card.running  { border-color:var(--primary); box-shadow:0 0 0 2px var(--primary-light); }
+  .task-card.running .task-status { background:var(--primary); color:#fff; }
+  .task-card.done     { border-color:var(--success); }
+  .task-card.done .task-status { background:var(--success); color:#fff; }
+  .task-card.running .task-id { animation:pulse .8s infinite; }
+  @keyframes pulse { 0%,100% { transform:scale(1); } 50% { transform:scale(1.15); } }
+
+  @media (max-width:800px) {
+    body { flex-direction:column; }
+    .dag-panel { flex:0 0 auto; width:100%; max-height:50vh; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══ 左侧：对话区 ═══ -->
+<section class="chat-panel">
+  <header class="chat-header">
+    <h2><span class="dot"></span>Agent-Creater</h2>
+    <button class="btn-reset" onclick="resetSession()">🔄 新会话</button>
+  </header>
+
+  <div class="messages" id="messages">
+    <div class="msg bot">
+      <div class="label">波比</div>
+      <div class="bubble">大人好～我是波比。有什么需要我帮忙查的？</div>
+    </div>
+  </div>
+
+  <div class="status-bar" id="statusBar">
+    <div class="status-spinner"></div>
+    <span id="statusText">处理中...</span>
+  </div>
+
+  <div class="chat-input-wrap">
+    <input id="chatInput" type="text" placeholder="输入你的需求..." autofocus
+           onkeydown="if(event.key==='Enter') sendMessage()">
+    <button id="sendBtn" onclick="sendMessage()">➤</button>
+  </div>
+</section>
+
+<!-- ═══ 右侧：DAG 面板 ═══ -->
+<aside class="dag-panel" id="dagPanel">
+  <div class="dag-header">📊 任务执行 DAG</div>
+  <div class="dag-empty" id="dagEmpty">
+    发送消息后，<br>拆解出的子任务依赖图会显示在这里
+  </div>
+  <div class="dag-content" id="dagContent" style="display:none;"></div>
+</aside>
+
+<script>
+// ── 状态 ──
+let sessionId = localStorage.getItem("ac_session") || "";
+let loading = false;
+let abortController = null;  // 用于取消流式请求
+
+function getSessionId() {
+  if (!sessionId) {
+    sessionId = crypto.randomUUID().slice(0, 8);
+    localStorage.setItem("ac_session", sessionId);
+  }
+  return sessionId;
+}
+
+function resetSession() {
+  if (abortController) { abortController.abort(); abortController = null; }
+  sessionId = crypto.randomUUID().slice(0, 8);
+  localStorage.setItem("ac_session", sessionId);
+  document.getElementById("messages").innerHTML = `
+    <div class="msg bot">
+      <div class="label">波比</div>
+      <div class="bubble">会话已重置。大人有什么新问题？</div>
+    </div>`;
+  hideStatus();
+  clearDAG();
+  enableInput();
+  document.getElementById("chatInput").focus();
+}
+
+// ── UI 辅助 ──
+function escapeHtml(s) {
+  const d = document.createElement("div"); d.textContent = s; return d.innerHTML;
+}
+
+function scrollChat() {
+  const msgs = document.getElementById("messages");
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function setStatus(text) {
+  document.getElementById("statusText").textContent = text;
+  document.getElementById("statusBar").classList.add("active");
+}
+function hideStatus() {
+  document.getElementById("statusBar").classList.remove("active");
+}
+
+function disableInput() {
+  loading = true;
+  document.getElementById("chatInput").disabled = true;
+  document.getElementById("sendBtn").disabled = true;
+}
+function enableInput() {
+  loading = false;
+  const input = document.getElementById("chatInput");
+  input.disabled = false;
+  document.getElementById("sendBtn").disabled = false;
+  input.focus();
+}
+
+// ── 消息 ──
+function addMsg(role, text, cls) {
+  const msgs = document.getElementById("messages");
+  const div = document.createElement("div");
+  div.className = `msg ${role}${cls ? " " + cls : ""}`;
+  div.innerHTML = `
+    <div class="label">${role === "user" ? "大人" : "波比"}</div>
+    <div class="bubble">${escapeHtml(text)}</div>`;
+  msgs.appendChild(div);
+  scrollChat();
+  return div;
+}
+
+function addLoading() {
+  const msgs = document.getElementById("messages");
+  const div = document.createElement("div");
+  div.className = "msg bot"; div.id = "loadingMsg";
+  div.innerHTML = `<div class="label">波比</div>
+    <div class="bubble"><div class="typing"><span></span><span></span><span></span></div></div>`;
+  msgs.appendChild(div); scrollChat();
+}
+function removeLoading() {
+  const el = document.getElementById("loadingMsg"); if (el) el.remove();
+}
+
+// ── DAG 渲染 ──
+let dagTaskEls = {};       // { taskId → DOM element }
+let dagColors = ["#4f6ef7", "#10b981", "#f59e0b", "#ef4444", "#8b5cf6", "#ec4899"];
+
+function clearDAG() {
+  dagTaskEls = {};
+  document.getElementById("dagContent").innerHTML = "";
+  document.getElementById("dagContent").style.display = "none";
+  document.getElementById("dagEmpty").style.display = "flex";
+}
+
+/** 在 decomposing 事件后：预先渲染所有任务卡片（状态=pending），布局按拓扑层级 */
+function initDAG(tasks) {
+  const content = document.getElementById("dagContent");
+  const empty = document.getElementById("dagEmpty");
+  empty.style.display = "none";
+  content.style.display = "flex";
+  content.innerHTML = "";
+  dagTaskEls = {};
+
+  const levels = calcLevels(tasks);
+  let lastLevel = -1;
+
+  for (const t of tasks) {
+    const lv = levels[t.id] ?? 0;
+
+    // 层级间加箭头分隔
+    if (lv > lastLevel && lastLevel >= 0) {
+      const arrow = document.createElement("div");
+      arrow.className = "dep-arrow";
+      arrow.textContent = "▼ 依赖上一层结果";
+      content.appendChild(arrow);
+    }
+    if (lv !== lastLevel) {
+      const lbl = document.createElement("div");
+      lbl.className = "level-label";
+      lbl.innerHTML = `<span style="font-weight:600;color:${
+        dagColors[lv % dagColors.length]
+      }">层级 ${lv}</span> (${levelsByGroup(levels, lv)} 个任务)`;
+      content.appendChild(lbl);
+      lastLevel = lv;
+    }
+
+    const card = document.createElement("div");
+    card.className = "task-card pending";
+    card.id = `task-${t.id}`;
+    const color = dagColors[lv % dagColors.length];
+    let depsHtml = t.deps.length ? `<div class="task-deps">↳ 依赖: 任务${t.deps.join(", 任务")}</div>` : "";
+    card.innerHTML = `
+      <div class="task-status">等待</div>
+      <div class="task-id" style="background:${color}">${t.id}</div>
+      <div class="task-tool">${escapeHtml(t.toolName)}</div>
+      <div class="task-desc">${escapeHtml(t.description)}</div>
+      ${depsHtml}`;
+    content.appendChild(card);
+    dagTaskEls[t.id] = card;
+  }
+}
+
+function levelsByGroup(levels, target) {
+  return Object.values(levels).filter((v) => v === target).length;
+}
+
+function calcLevels(tasks) {
+  const levels = {};
+  const taskMap = Object.fromEntries(tasks.map((t) => [t.id, t]));
+  function getLevel(id, visited = new Set()) {
+    if (visited.has(id)) return 0;
+    if (levels[id] !== undefined) return levels[id];
+    visited.add(id);
+    const t = taskMap[id];
+    if (!t || !t.deps.length) { levels[id] = 0; return 0; }
+    levels[id] = Math.max(...t.deps.map((d) => getLevel(d, visited))) + 1;
+    return levels[id];
+  }
+  tasks.forEach((t) => getLevel(t.id));
+  return levels;
+}
+
+/** 任务状态更新 */
+function updateTaskStatus(taskId, status, result) {
+  const card = dagTaskEls[taskId];
+  if (!card) return;
+  card.className = `task-card ${status}`;
+  const badge = card.querySelector(".task-status");
+  if (badge) {
+    const map = { pending:"等待", running:"执行中", done:"完成" };
+    badge.textContent = map[status] || status;
+  }
+  if (status === "done" && result) {
+    // 追加结果区域
+    let resDiv = card.querySelector(".task-result");
+    if (!resDiv) {
+      resDiv = document.createElement("div");
+      resDiv.className = "task-result";
+      card.appendChild(resDiv);
+    }
+    resDiv.textContent = "📋 " + (typeof result === "string" ? result : JSON.stringify(result));
+  }
+}
+
+// ── SSE 流式请求 ──
+
+function processSSEPart(part) {
+  if (!part.trim()) return;
+  const lines = part.split("\n");
+  let eventType = "message";
+  let dataStr = "";
+  for (const line of lines) {
+    if (line.startsWith("event: ")) eventType = line.slice(7).trim();
+    else if (line.startsWith("data: ")) dataStr += line.slice(6);
+  }
+  if (!dataStr) return;
+  try {
+    const data = JSON.parse(dataStr);
+    handleSSEEvent(eventType, data);
+  } catch { /* 解析失败跳过 */ }
+}
+
+async function sendMessageStream(text) {
+  abortController = new AbortController();
+  const sid = getSessionId();
+
+  try {
+    const res = await fetch("/chat/stream", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ message: text, session_id: sid }),
+      signal: abortController.signal,
+    });
+
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      throw new Error(err.error || `HTTP ${res.status}`);
+    }
+
+    const reader = res.body.getReader();
+    const decoder = new TextDecoder();
+    let buffer = "";
+
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) {
+        // 流结束：处理缓冲区中残留的最后一个事件
+        if (buffer.trim()) processSSEPart(buffer);
+        break;
+      }
+      buffer += decoder.decode(value, { stream: true });
+
+      // 按 \n\n 分割 SSE 事件
+      const parts = buffer.split("\n\n");
+      buffer = parts.pop(); // 最后一个可能不完整，留到下次
+
+      for (const part of parts) {
+        processSSEPart(part);
+      }
+    }
+  } catch (e) {
+    if (e.name === "AbortError") return;
+    removeLoading();
+    hideStatus();
+    addMsg("bot", "❌ 连接中断：" + e.message);
+    enableInput();
+  }
+}
+
+// ── SSE 事件处理 ──
+function handleSSEEvent(event, data) {
+  const type = data.type || event; // progress 事件用小驼峰 data.type，"done"/"error" 用 SSE event 名
+  switch (type) {
+
+    case "analyzing":
+      setStatus("🤔 正在分析意图...");
+      break;
+
+    case "analyzed":
+      sessionId = data.session_id || sessionId; // 可能在 done 里返回
+      if (data.needsClarify) {
+        removeLoading(); hideStatus();
+        addMsg("bot", "🤔 " + data.clarifyQuestion, "clarify");
+        enableInput();
+      } else {
+        setStatus("✅ 意图分析完成，拆解子任务中...");
+      }
+      break;
+
+    case "decomposing":
+      setStatus("🔧 正在拆解子任务...");
+      break;
+
+    case "decomposed": {
+      setStatus("⚡ 拆解完成，执行 DAG...");
+      // 初始化 DAG 面板
+      initDAG(data.tasks);
+      break;
+    }
+
+    case "level_start":
+      setStatus(`⚡ 执行层级 ${data.level}（${data.taskIds.length} 个任务并行）...`);
+      // 标记该层级所有任务为 running
+      for (const tid of data.taskIds) {
+        updateTaskStatus(tid, "running");
+      }
+      break;
+
+    case "task_start":
+      // 已由 level_start 标记为 running（也可能独立触发）
+      updateTaskStatus(data.taskId, "running");
+      break;
+
+    case "task_done":
+      updateTaskStatus(data.taskId, "done", data.result);
+      break;
+
+    case "aggregating":
+      setStatus("📝 正在聚合结果...");
+      break;
+
+    case "aggregated":
+      setStatus("✅ 聚合完成");
+      break;
+
+    case "done": {
+      removeLoading(); hideStatus();
+      sessionId = data.session_id;
+      localStorage.setItem("ac_session", sessionId);
+
+      if (data.needsClarify) {
+        // 已在 analyzed 中处理，这里兜底
+        addMsg("bot", "🤔 " + data.clarifyQuestion, "clarify");
+      } else {
+        addMsg("bot", data.finalOutput || "(空)");
+      }
+      enableInput();
+      break;
+    }
+
+    case "error":
+      removeLoading(); hideStatus();
+      addMsg("bot", "❌ 出错了：" + data.message);
+      enableInput();
+      break;
+  }
+}
+
+// ── 发送消息入口 ──
+async function sendMessage() {
+  if (loading) return;
+  const input = document.getElementById("chatInput");
+  const text = input.value.trim();
+  if (!text) return;
+
+  disableInput();
+  input.value = "";
+  addMsg("user", text);
+  addLoading();
+
+  // 优先使用 SSE 流式，不支持则降级到普通 fetch
+  await sendMessageStream(text);
+}
+</script>
+</body>
+</html>

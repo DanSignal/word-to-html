@@ -1,0 +1,17 @@
+{
+  "name": "agent-creater",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "基于 LangGraph.js + DeepSeek 的智能 Agent 框架",
+  "scripts": {
+    "start": "node src/index.js",
+    "cli": "node src/index.js --cli"
+  },
+  "dependencies": {
+    "@langchain/core": "^0.3.0",
+    "@langchain/langgraph": "^0.2.0",
+    "@langchain/openai": "^0.3.0",
+    "dotenv": "^16.4.0",
+    "express": "^4.21.0"
+  }
+}

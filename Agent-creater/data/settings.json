@@ -1,0 +1,16 @@
+{
+  "llm": {
+    "apiKey": "sk-22d51f48e15e4c1a89ca06a560f57694",
+    "baseUrl": "https://api.deepseek.com",
+    "model": "deepseek-v4-pro",
+    "temperature": 0.3
+  },
+  "data": {
+    "toolsPath": "data/tools.json",
+    "capabilitiesPath": "data/capabilities.json",
+    "promptsPath": "data/prompts.json"
+  },
+  "logs": {
+    "retentionDays": 7
+  }
+}

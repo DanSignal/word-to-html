@@ -1,0 +1,104 @@
+{
+  "tools": [
+    {
+      "name": "web_search",
+      "displayName": "网页搜索",
+      "description": "搜索互联网获取最新信息。args: { query: string }",
+      "type": "mock",
+      "mockHandler": "webSearch",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "搜索关键词"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "http": null
+    },
+    {
+      "name": "fetch_page",
+      "displayName": "页面抓取",
+      "description": "抓取指定 URL 页面内容。args: { url: string }",
+      "type": "mock",
+      "mockHandler": "fetchPage",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "要抓取的网页URL地址"
+          }
+        },
+        "required": [
+          "url"
+        ]
+      },
+      "http": null
+    },
+    {
+      "name": "weather_query",
+      "displayName": "天气查询",
+      "description": "查询指定城市天气信息。args: { city: string }",
+      "type": "mock",
+      "mockHandler": "weatherQuery",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "city": {
+            "type": "string",
+            "description": "城市名称，如'北京'、'上海'"
+          }
+        },
+        "required": [
+          "city"
+        ]
+      },
+      "http": null
+    },
+    {
+      "name": "order_search",
+      "displayName": "订单查投诉",
+      "description": "根据用户录入信息进行订单投诉",
+      "type": "http",
+      "mockHandler": "",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "packageId": {
+            "type": "string",
+            "description": ""
+          },
+          "courierId": {
+            "type": "string",
+            "description": ""
+          },
+          "reason": {
+            "type": "string",
+            "description": ""
+          },
+          "userId": {
+            "type": "string",
+            "description": ""
+          }
+        },
+        "required": []
+      },
+      "http": {
+        "method": "POST",
+        "timeout": 10000,
+        "retries": 2,
+        "baseUrl": " http://localhost:3457",
+        "path": "/api/complaint",
+        "bodyMapping": "json",
+        "resultPath": "",
+        "headers": {},
+        "fixedParams": {}
+      }
+    }
+  ]
+}
